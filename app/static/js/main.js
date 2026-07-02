@@ -311,11 +311,18 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.1-polish-
       `入力 ${promptLength}`,
       `ネガ ${negMode}`,
       req.prompt_random_collect.enabled ? "ランダムON" : "ランダムOFF",
+      req.dynamic_prompt.enabled ? "動的ON" : "動的OFF",
       `変換 ${value("#promptConverterSummary", "LOCAL")}`,
     ].join(" · ");
     text("#promptWorkbenchSummary", promptLabel);
     text("#secPromptValue", promptLabel);
-    const promptOn = Boolean(promptLength || req.negative_prompt || req.prompt_ban || req.prompt_random_collect.enabled);
+    const promptOn = Boolean(
+      promptLength
+      || req.negative_prompt
+      || req.prompt_ban
+      || req.prompt_random_collect.enabled
+      || req.dynamic_prompt.enabled
+    );
     markDrawerValue("#secPromptValue", promptOn);
     UI.railMark?.("sec-prompt", promptOn);
     const toolsLabel = [
@@ -367,7 +374,6 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.1-polish-
         checked("#fdEnabled") ? "顔" : "",
         checked("#hdEnabled") ? "手" : "",
       ].filter(Boolean).join("+") : "補正OFF",
-      req.dynamic_prompt.enabled ? "動的ON" : "動的OFF",
     ];
     const retouchLabel = advancedLabel.join(" · ");
     text("#advancedAssistSummary", retouchLabel);
@@ -379,7 +385,6 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.1-polish-
       || background.enabled
       || checked("#fdEnabled")
       || checked("#hdEnabled")
-      || req.dynamic_prompt.enabled
     );
     markDrawerValue("#secRetouchValue", retouchOn);
     UI.railMark?.("sec-retouch", retouchOn);
