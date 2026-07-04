@@ -1,4 +1,4 @@
-import { $, text } from "./dom.js?v=v2.1-polish-20260702";
+import { $, text } from "./dom.js?v=v2.3-llama-autostart-20260704";
 
 function fallbackErrorMessage(error) {
   return error?.data?.message || error?.data?.detail || error?.message || String(error);

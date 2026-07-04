@@ -1,5 +1,5 @@
-import { authExpiredMessage as defaultAuthExpiredMessage } from "./api.js?v=v2.1-polish-20260702";
-import { $, $$, text, value } from "./dom.js?v=v2.1-polish-20260702";
+import { authExpiredMessage as defaultAuthExpiredMessage } from "./api.js?v=v2.3-llama-autostart-20260704";
+import { $, $$, text, value } from "./dom.js?v=v2.3-llama-autostart-20260704";
 
 export function exitToLogin(message = "", { UI = window.UI } = {}) {
   UI.closeSheets();

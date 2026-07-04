@@ -249,9 +249,12 @@ def prompt_dictionary_search_route(
 
 
 @router.get("/api/prompt-converter/status")
-def prompt_converter_status_route(anima_claude_session: str | None = Cookie(default=None)) -> dict[str, Any]:
+def prompt_converter_status_route(
+    start: bool = Query(False),
+    anima_claude_session: str | None = Cookie(default=None),
+) -> dict[str, Any]:
     require_auth(anima_claude_session)
-    return {"ok": True, **prompt_converter_status(load_app_settings().get("prompt_converter"))}
+    return {"ok": True, **prompt_converter_status(load_app_settings().get("prompt_converter"), auto_start=start)}
 
 
 @router.post("/api/prompt-converter/convert")

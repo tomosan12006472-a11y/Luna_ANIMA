@@ -1,4 +1,4 @@
-import { $, $$ } from "./dom.js?v=v2.1-polish-20260702";
+import { $, $$ } from "./dom.js?v=v2.3-llama-autostart-20260704";
 
 export function createAssistHubFeature() {
   const activeTabs = new Map();

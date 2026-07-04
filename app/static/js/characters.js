@@ -5,8 +5,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.1-polish-20260702";
-import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.1-polish-20260702";
+} from "./dom.js?v=v2.3-llama-autostart-20260704";
+import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.3-llama-autostart-20260704";
 
 const EMPTY_SLOT_LABELS = {
   character1: "未選択",

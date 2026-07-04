@@ -1,5 +1,5 @@
-import { $, text, value } from "./dom.js?v=v2.1-polish-20260702";
-import { promptExcerpt } from "./prompt-library-utils.js?v=v2.1-polish-20260702";
+import { $, text, value } from "./dom.js?v=v2.3-llama-autostart-20260704";
+import { promptExcerpt } from "./prompt-library-utils.js?v=v2.3-llama-autostart-20260704";
 
 const SCORE_TAG_RE = /^[([{]*score_\d+(?:_up)?(?::[0-9.]+)?[\])}]*$/i;
 
@@ -69,11 +69,12 @@ export function createPromptConverterFeature({
     text("#promptConverterStatus", data.message || "ローカル変換APIに接続できません。ローカルサーバアプリなどを起動してください。");
   }
 
-  async function loadPromptConverterStatus(force = false) {
+  async function loadPromptConverterStatus(force = false, { start = false } = {}) {
     if (state.promptConverterStatusLoaded && !force) return null;
     state.promptConverterStatusLoaded = true;
     try {
-      const data = await api("/api/prompt-converter/status");
+      if (start) text("#promptConverterStatus", "ローカル変換APIを確認中...");
+      const data = await api(`/api/prompt-converter/status${start ? "?start=true" : ""}`);
       setPromptConverterStatus(data);
       return data;
     } catch (error) {
@@ -203,7 +204,7 @@ export function createPromptConverterFeature({
     bindEvents,
     actions: {
       "prompt-convert": () => convertPromptFromJapanese(),
-      "prompt-converter-status": () => loadPromptConverterStatus(true),
+      "prompt-converter-status": () => loadPromptConverterStatus(true, { start: true }),
     },
   };
 }

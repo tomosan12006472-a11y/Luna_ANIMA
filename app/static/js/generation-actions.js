@@ -3,7 +3,7 @@ import {
   checked,
   setChecked,
   text,
-} from "./dom.js?v=v2.1-polish-20260702";
+} from "./dom.js?v=v2.3-llama-autostart-20260704";
 
 export function createGenerationActionsFeature({
   api,

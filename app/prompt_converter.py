@@ -149,10 +149,12 @@ def _models_from_response(data: dict[str, Any]) -> list[str]:
     return models
 
 
-def prompt_converter_status(settings: Any) -> dict[str, Any]:
+def prompt_converter_status(settings: Any, *, auto_start: bool = False) -> dict[str, Any]:
     config = sanitize_prompt_converter_settings(settings)
     if not config["enabled"]:
         return {"ok": True, "enabled": False, "reachable": False, "provider": config["provider"], "base_url": config["base_url"], "models": []}
+    if auto_start:
+        return _ensure_ready(config)
     try:
         data = _json_request("GET", _route(config, "models"), None, config, min(float(config["timeout_sec"]), 10.0))
         models = _models_from_response(data)
@@ -188,7 +190,19 @@ def _start_provider(config: dict[str, Any]) -> str:
     if not command:
         return "auto_start command is empty"
     try:
-        if os.name == "nt" and Path(command).exists():
+        command_path = Path(command)
+        if os.name == "nt" and command_path.exists() and command_path.suffix.lower() in {".bat", ".cmd", ".exe"}:
+            creationflags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            subprocess.Popen(
+                command,
+                cwd=str(command_path.parent),
+                shell=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=creationflags,
+            )
+        elif os.name == "nt" and command_path.exists():
             os.startfile(command)  # type: ignore[attr-defined]
         else:
             subprocess.Popen(command, shell=True)
@@ -200,6 +214,8 @@ def _start_provider(config: dict[str, Any]) -> str:
 def _ensure_ready(config: dict[str, Any]) -> dict[str, Any]:
     status = prompt_converter_status(config)
     if status.get("reachable"):
+        return status
+    if not config.get("enabled", True):
         return status
     auto_start = config.get("auto_start") if isinstance(config.get("auto_start"), dict) else {}
     if not auto_start.get("enabled"):

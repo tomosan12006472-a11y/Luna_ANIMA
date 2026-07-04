@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 from app import prompt_converter
 
@@ -26,6 +27,25 @@ class PromptConverterTests(unittest.TestCase):
         self.assertEqual(settings["temperature"], 0.0)
         self.assertEqual(settings["max_tokens"], 4096)
         self.assertEqual(settings["auto_start"]["health_timeout_sec"], 3.0)
+
+    def test_status_can_auto_start_provider(self) -> None:
+        with mock.patch.object(
+            prompt_converter,
+            "_ensure_ready",
+            return_value={"ok": True, "enabled": True, "reachable": True, "models": ["qwen"]},
+        ) as ensure_ready:
+            status = prompt_converter.prompt_converter_status({"enabled": True}, auto_start=True)
+
+        self.assertTrue(status["reachable"])
+        self.assertEqual(status["models"], ["qwen"])
+        ensure_ready.assert_called_once()
+
+    def test_status_does_not_auto_start_when_disabled(self) -> None:
+        with mock.patch.object(prompt_converter, "_ensure_ready") as ensure_ready:
+            status = prompt_converter.prompt_converter_status({"enabled": False}, auto_start=True)
+
+        self.assertFalse(status["enabled"])
+        ensure_ready.assert_not_called()
 
     def test_normalize_tag_prompt_removes_disallowed_syntax_and_dedupes(self) -> None:
         result = prompt_converter.normalize_tag_prompt(
