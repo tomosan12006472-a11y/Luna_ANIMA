@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060403">
   <title>Luna ANIMA</title>
-  <link rel="stylesheet" href="/static/styles.css?v=v2.2-wildcards-20260702">
+  <link rel="stylesheet" href="/static/styles.css?v=v2.3-batch-20260702">
 </head>
 <body>
   <div id="safelight" aria-hidden="true"></div>
@@ -168,6 +168,7 @@
           <button type="button" class="ghost" data-workbench-tab="random" aria-controls="promptWorkbenchRandom" aria-selected="false" role="tab" tabindex="-1">ランダム</button>
           <button type="button" class="ghost" data-workbench-tab="auto" aria-controls="promptWorkbenchMore" aria-selected="false" role="tab" tabindex="-1">Auto</button>
           <button type="button" class="ghost" data-workbench-tab="dictionary" aria-controls="promptToolsDictionary" aria-selected="false" role="tab" tabindex="-1">辞書</button>
+          <button type="button" class="ghost" data-workbench-tab="batch" aria-controls="promptToolsBatch" aria-selected="false" role="tab" tabindex="-1">一括</button>
         </div>
 
         <section class="drawer-panel" id="promptWorkbenchConvert" data-workbench-panel="convert" role="tabpanel">
@@ -282,6 +283,26 @@
           </label>
           <div id="dictResults" class="resultlist"></div>
           <p id="dictStatus" class="hint" aria-live="polite"></p>
+        </section>
+
+        <section class="drawer-panel hidden" id="promptToolsBatch" data-workbench-panel="batch" role="tabpanel" hidden>
+          <div class="assist-panel-head"><span class="lbl">一括露光</span><span class="lbl">BATCH</span></div>
+          <label class="field"><span class="lbl">PROMPTS</span>
+            <textarea id="batchPrompts" rows="6" placeholder="1行につき1枚露光。#で始まる行は無視"></textarea>
+          </label>
+          <div class="grid2">
+            <label class="field"><span class="lbl">TXT FILE</span><input id="batchFile" type="file" accept=".txt,text/plain"></label>
+            <label class="field"><span class="lbl">MODE</span>
+              <select id="batchMode">
+                <option value="append" selected>既存POSITIVEに追記</option>
+                <option value="replace">行で置換</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" class="ghost" data-action="batch-expose">この一覧で露光</button>
+          </div>
+          <p id="batchStatus" class="hint" aria-live="polite"></p>
         </section>
 
         <section class="drawer-panel tool-bulk" id="assistHubQuick">
@@ -826,7 +847,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/static/ui.js?v=v2.3-llama-autostart-20260704"></script>
-  <script src="/static/app.js?v=v2.3-llama-autostart-20260704"></script>
+  <script src="/static/ui.js?v=v2.3-batch-20260702"></script>
+  <script src="/static/app.js?v=v2.3-batch-20260702"></script>
 </body>
 </html>

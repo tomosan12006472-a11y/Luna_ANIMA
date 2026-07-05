@@ -216,6 +216,95 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.3-llama-a
     return choice === "yes";
   }
 
+  function batchPromptLines() {
+    return value("#batchPrompts", "")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#"));
+  }
+
+  function applyBatchPrompt(basePrompt, line, mode) {
+    if (mode === "replace") return line;
+    const base = String(basePrompt || "").trim();
+    return base ? `${base}, ${line}` : line;
+  }
+
+  async function confirmBatchExpose(count) {
+    if (count <= 10) return true;
+    const choice = await UI.ask({
+      title: "一括露光",
+      message: `${count}枚を順に露光します`,
+      choices: [{ label: `${count}枚 露光する`, value: "yes", kind: "primary" }],
+    });
+    return choice === "yes";
+  }
+
+  async function batchExpose() {
+    const lines = batchPromptLines();
+    if (!lines.length) {
+      UI.toast("露光する行がありません", "error");
+      text("#batchStatus", "露光する行がありません");
+      return;
+    }
+    if (!generationActions.canSubmitGenerateRequest()) return;
+    if (!(await confirmBatchExpose(lines.length))) {
+      text("#batchStatus", "キャンセルしました");
+      return;
+    }
+
+    const mode = value("#batchMode", "append");
+    const baseRequest = collectRequest();
+    const baseSeed = Number(baseRequest.seed);
+    const shouldOffsetSeed = baseRequest.seed_mode === "fixed" && Number.isFinite(baseSeed) && baseSeed >= 0;
+    const button = document.querySelector('[data-action="batch-expose"]');
+    button?.setAttribute("disabled", "disabled");
+    text("#batchStatus", `0/${lines.length} 投入済み`);
+
+    for (let index = 0; index < lines.length; index += 1) {
+      const request = collectRequest();
+      request.positive_prompt = applyBatchPrompt(request.positive_prompt, lines[index], mode);
+      request.count = 1;
+      if (shouldOffsetSeed && request.seed_mode === "fixed") request.seed = baseSeed + index;
+
+      try {
+        const data = await api("/api/generate", {
+          method: "POST",
+          body: JSON.stringify(request),
+        });
+        generationActions.assertGenerateQueued(data);
+        text("#batchStatus", `${index + 1}/${lines.length} 投入済み`);
+      } catch (error) {
+        const message = `${index + 1}行目で停止: ${errorMessage(error)}`;
+        text("#batchStatus", message);
+        UI.toast(message, "error");
+        UI.safelight("error");
+        button?.removeAttribute("disabled");
+        return;
+      }
+    }
+
+    button?.removeAttribute("disabled");
+    UI.toast(`${lines.length}枚 露光しました`);
+    UI.safelight("developing", `${lines.length} FRAMES DEVELOPING`);
+    state.pollHadActive = true;
+    await history.loadContact(true, { preserveLoadedWindow: true, reason: "batch-expose" });
+  }
+
+  function readBatchFile(input = $("#batchFile")) {
+    const file = input?.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setValue("#batchPrompts", String(reader.result || ""));
+      text("#batchStatus", `${file.name} を読み込みました`);
+    };
+    reader.onerror = () => {
+      text("#batchStatus", "txtを読み込めませんでした");
+      UI.toast("txtを読み込めませんでした", "error");
+    };
+    reader.readAsText(file);
+  }
+
   function applySettingsToForm(settings = {}, defaults = state.defaults) {
     generationForm.applySettingsBasicsToForm(settings, defaults);
     promptPresets.applySettings(settings);
@@ -465,6 +554,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.3-llama-a
         if (state.detailItem) historyReuse.applyHistoryToForm(state.detailItem);
       },
       "frame-to-i2i": () => i2i.setFromHistoryItem(state.detailItem),
+      "batch-expose": () => batchExpose(),
     });
     registerActions(promptPresets.actions);
     registerActions(characters.actions);
@@ -498,6 +588,8 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.3-llama-a
     promptLibrary.bindEvents();
     assistHub.bindEvents();
     detailers.bindEvents();
+
+    $("#batchFile")?.addEventListener("change", (event) => readBatchFile(event.target));
 
     $("#sizeChips")?.addEventListener("click", (event) => {
       const chip = event.target.closest(".chip[data-size]");
