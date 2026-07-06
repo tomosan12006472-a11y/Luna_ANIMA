@@ -45,7 +45,7 @@ generated/
 payloads/
 *_payloads/
 mobile_payloads/
-history/
+user_data/history/
 images/
 thumbnails/
 public/
