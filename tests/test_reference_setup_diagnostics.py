@@ -111,7 +111,7 @@ class ReferenceSetupDiagnosticsTests(unittest.TestCase):
     def test_reference_setup_reports_background_mapping_disabled(self) -> None:
         with (
             tempfile.TemporaryDirectory() as temp_dir,
-            mock.patch.object(reference_modules, "_background_reference_mapping", return_value={"enabled": False, "modes": {}}),
+            mock.patch("app.reference.capabilities._background_reference_mapping", return_value={"enabled": False, "modes": {}}),
         ):
             setup = reference_modules.reference_setup_diagnostics({"LoadImage": {}}, comfyui_roots=[Path(temp_dir)], app_scope="anima")
 
@@ -136,7 +136,7 @@ class ReferenceSetupDiagnosticsTests(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as temp_dir,
-            mock.patch.object(reference_modules, "_background_reference_mapping", return_value=mapping),
+            mock.patch("app.reference.capabilities._background_reference_mapping", return_value=mapping),
         ):
             setup = reference_modules.reference_setup_diagnostics(info, comfyui_roots=[Path(temp_dir)], app_scope="anima")
 
