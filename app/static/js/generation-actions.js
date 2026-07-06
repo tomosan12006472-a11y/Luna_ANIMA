@@ -3,7 +3,7 @@ import {
   checked,
   setChecked,
   text,
-} from "./dom.js?v=v2.5-situations-20260706";
+} from "./dom.js?v=v2.6-naturaldesc-20260707";
 
 export function createGenerationActionsFeature({
   api,

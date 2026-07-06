@@ -35,6 +35,7 @@ export function createHistoryRequestFeature({
       lighting_prompt: item.lighting_prompt || "",
       camera_prompt: item.camera_prompt || "",
       natural_description: data.natural_description,
+      natural_description_enabled: data.natural_description_enabled !== false,
       positive_prompt: data.positive_prompt,
       negative_prompt: data.negative_prompt,
       negative_prompt_raw: data.negative_prompt,

@@ -6,7 +6,7 @@ import {
   setChecked,
   setValue,
   value,
-} from "./dom.js?v=v2.5-situations-20260706";
+} from "./dom.js?v=v2.6-naturaldesc-20260707";
 
 const DEFAULT_MODEL = "Anima\\anima-preview3-base.safetensors";
 const DEFAULT_TEXT_ENCODER = "qwen_3_06b_base.safetensors";
@@ -103,6 +103,7 @@ export function createGenerationFormFeature({
       lighting_prompt: value("#lightingPrompt", ""),
       camera_prompt: value("#cameraPrompt", ""),
       natural_description: value("#naturalDescription", ""),
+      natural_description_enabled: checked("#naturalDescToggle"),
       positive_prompt: value("#positivePrompt", ""),
       negative_prompt: negative,
       negative_prompt_raw: negative,
@@ -206,6 +207,7 @@ export function createGenerationFormFeature({
     setValue("#cameraPrompt", settings.camera_prompt || "");
     setValue("#lightingPrompt", settings.lighting_prompt || "");
     setValue("#naturalDescription", settings.natural_description || "");
+    setChecked("#naturalDescToggle", settings.natural_description_enabled !== false);
     setValue("#widthInput", settings.width ?? defaults.width ?? 1024);
     setValue("#heightInput", settings.height ?? defaults.height ?? 1536);
     setValue("#stepsInput", settings.steps ?? defaults.steps ?? 32);
@@ -235,6 +237,7 @@ export function createGenerationFormFeature({
     setValue("#negativePreset", data.negative_preset);
     setValue("#promptBan", data.prompt_ban);
     setValue("#naturalDescription", data.natural_description);
+    setChecked("#naturalDescToggle", data.natural_description_enabled !== false);
     setValue("#modelSelect", data.model);
     setValue("#widthInput", data.width);
     setValue("#heightInput", data.height);

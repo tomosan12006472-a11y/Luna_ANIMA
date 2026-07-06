@@ -1,5 +1,5 @@
-import { authExpiredMessage as defaultAuthExpiredMessage } from "./api.js?v=v2.5-situations-20260706";
-import { $, $$, text, value } from "./dom.js?v=v2.5-situations-20260706";
+import { authExpiredMessage as defaultAuthExpiredMessage } from "./api.js?v=v2.6-naturaldesc-20260707";
+import { $, $$, text, value } from "./dom.js?v=v2.6-naturaldesc-20260707";
 
 export function exitToLogin(message = "", { UI = window.UI } = {}) {
   UI.closeSheets();

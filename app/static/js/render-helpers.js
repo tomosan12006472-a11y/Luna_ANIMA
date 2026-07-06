@@ -1,4 +1,4 @@
-import { $, displayValue, unique } from "./dom.js?v=v2.5-situations-20260706";
+import { $, displayValue, unique } from "./dom.js?v=v2.6-naturaldesc-20260707";
 
 export function fillSelect(selector, options, selected) {
   const select = typeof selector === "string" ? $(selector) : selector;

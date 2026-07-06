@@ -498,6 +498,7 @@ class GenerateRequest(BaseModel):
     camera_prompt: str = ""
     lighting_prompt: str = ""
     natural_description: str = ""
+    natural_description_enabled: bool = True
     common_prompt: str = ""
     positive_prompt: str = ""
     negative_prompt: str = ""

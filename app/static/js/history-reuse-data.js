@@ -2,7 +2,7 @@ import {
   intFrom,
   numberFrom,
   setChecked,
-} from "./dom.js?v=v2.5-situations-20260706";
+} from "./dom.js?v=v2.6-naturaldesc-20260707";
 
 export function createHistoryReuseDataFeature({
   state,
@@ -51,6 +51,7 @@ export function createHistoryReuseDataFeature({
       negative_preset: item.negative_preset || "anima_recommended",
       prompt_ban: item.prompt_ban || "",
       natural_description: item.natural_description || "",
+      natural_description_enabled: item.natural_description_enabled !== false,
       model: item.model || state.defaults.model || "",
       width: numberFrom(item.width, 1024),
       height: numberFrom(item.height, 1536),
@@ -119,6 +120,7 @@ export function createHistoryReuseDataFeature({
       negative_preset: req.negative_preset || state.appSettings.negative_preset || "anima_recommended",
       prompt_ban: req.prompt_ban ?? "",
       natural_description: req.natural_description ?? state.appSettings.natural_description ?? "",
+      natural_description_enabled: req.natural_description_enabled !== false,
       model: req.model || state.appSettings.model || state.defaults.model || "",
       width: numberFrom(req.width, numberFrom(state.appSettings.width ?? state.defaults.width, 1024)),
       height: numberFrom(req.height, numberFrom(state.appSettings.height ?? state.defaults.height, 1536)),

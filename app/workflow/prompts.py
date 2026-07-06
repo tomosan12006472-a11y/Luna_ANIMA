@@ -251,6 +251,8 @@ def is_generated_natural_description(value: str) -> bool:
 
 def build_natural_description(characters: list[Any], request: dict[str, Any], natural_parts: list[str] | None = None) -> str:
     manual = str(request.get("natural_description") or "").strip()
+    if request.get("natural_description_enabled") is False:
+        return manual
     parts = [item for item in natural_parts or [] if item]
     generated = generated_natural_description(characters)
     if manual and is_generated_natural_description(manual):

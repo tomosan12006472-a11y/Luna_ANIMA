@@ -215,6 +215,23 @@ class PayloadGoldenTests(unittest.TestCase):
         )
         self.assertEqual(result, "A white-haired woman drinks at an izakaya.")
 
+    def test_natural_description_disabled_uses_manual_only(self) -> None:
+        result = payload_builder.build_natural_description(
+            [{"name": "Scathach from Fate", "role": "main"}],
+            {
+                "natural_description_enabled": False,
+                "natural_description": "Manual scene text.",
+            },
+            ["Original identity sentence."],
+        )
+        self.assertEqual(result, "Manual scene text.")
+        empty_result = payload_builder.build_natural_description(
+            [{"name": "Scathach from Fate", "role": "main"}],
+            {"natural_description_enabled": False, "natural_description": ""},
+            ["Original identity sentence."],
+        )
+        self.assertEqual(empty_result, "")
+
     def test_multi_character_natural_description_escapes_parenthesized_names(self) -> None:
         result = payload_builder.build_natural_description(
             [

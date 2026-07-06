@@ -1,9 +1,9 @@
-import { createDynamicPromptFeature } from "./dynamic-prompt.js?v=v2.5-situations-20260706";
-import { createPositivePromptsFeature } from "./positive-prompts.js?v=v2.5-situations-20260706";
-import { createPromptConverterFeature } from "./prompt-converter.js?v=v2.5-situations-20260706";
-import { createPromptDictionaryFeature } from "./prompt-dictionary.js?v=v2.5-situations-20260706";
-import { createPositivePromptHelpers } from "./prompt-library-utils.js?v=v2.5-situations-20260706";
-import { createRecipesFeature } from "./recipes.js?v=v2.5-situations-20260706";
+import { createDynamicPromptFeature } from "./dynamic-prompt.js?v=v2.6-naturaldesc-20260707";
+import { createPositivePromptsFeature } from "./positive-prompts.js?v=v2.6-naturaldesc-20260707";
+import { createPromptConverterFeature } from "./prompt-converter.js?v=v2.6-naturaldesc-20260707";
+import { createPromptDictionaryFeature } from "./prompt-dictionary.js?v=v2.6-naturaldesc-20260707";
+import { createPositivePromptHelpers } from "./prompt-library-utils.js?v=v2.6-naturaldesc-20260707";
+import { createRecipesFeature } from "./recipes.js?v=v2.6-naturaldesc-20260707";
 
 export function createPromptLibraryFeature({
   api,

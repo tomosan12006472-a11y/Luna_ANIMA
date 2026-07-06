@@ -1,7 +1,7 @@
-import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.5-situations-20260706";
-import { dispatchAction, registerActions } from "./actions.js?v=v2.5-situations-20260706";
-import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.5-situations-20260706";
-import { onDomReady } from "./bootstrap.js?v=v2.5-situations-20260706";
+import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.6-naturaldesc-20260707";
+import { dispatchAction, registerActions } from "./actions.js?v=v2.6-naturaldesc-20260707";
+import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.6-naturaldesc-20260707";
+import { onDomReady } from "./bootstrap.js?v=v2.6-naturaldesc-20260707";
 import {
   $,
   $$,
@@ -11,25 +11,25 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.5-situations-20260706";
-import { createAssistHubFeature } from "./assist-hub.js?v=v2.5-situations-20260706";
-import { createCharacterFeature } from "./characters.js?v=v2.5-situations-20260706";
-import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.5-situations-20260706";
-import { createGenerationFormFeature } from "./generation-form.js?v=v2.5-situations-20260706";
-import { createHistoryFeature } from "./history.js?v=v2.5-situations-20260706";
-import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.5-situations-20260706";
-import { createI2iFeature } from "./i2i.js?v=v2.5-situations-20260706";
-import { createLoraFeature } from "./loras.js?v=v2.5-situations-20260706";
-import { createPromptRandomUi } from "./prompt-random.js?v=v2.5-situations-20260706";
-import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.5-situations-20260706";
-import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.5-situations-20260706";
-import { createQueueFeature } from "./queue.js?v=v2.5-situations-20260706";
-import { createReferenceFeature } from "./reference.js?v=v2.5-situations-20260706";
-import { createSettingsFeature } from "./settings.js?v=v2.5-situations-20260706";
-import { createInitialState } from "./state.js?v=v2.5-situations-20260706";
-import { createDetailerFeature } from "./detailers.js?v=v2.5-situations-20260706";
-import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.5-situations-20260706";
-import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situations-20260706";
+} from "./dom.js?v=v2.6-naturaldesc-20260707";
+import { createAssistHubFeature } from "./assist-hub.js?v=v2.6-naturaldesc-20260707";
+import { createCharacterFeature } from "./characters.js?v=v2.6-naturaldesc-20260707";
+import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.6-naturaldesc-20260707";
+import { createGenerationFormFeature } from "./generation-form.js?v=v2.6-naturaldesc-20260707";
+import { createHistoryFeature } from "./history.js?v=v2.6-naturaldesc-20260707";
+import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.6-naturaldesc-20260707";
+import { createI2iFeature } from "./i2i.js?v=v2.6-naturaldesc-20260707";
+import { createLoraFeature } from "./loras.js?v=v2.6-naturaldesc-20260707";
+import { createPromptRandomUi } from "./prompt-random.js?v=v2.6-naturaldesc-20260707";
+import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.6-naturaldesc-20260707";
+import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.6-naturaldesc-20260707";
+import { createQueueFeature } from "./queue.js?v=v2.6-naturaldesc-20260707";
+import { createReferenceFeature } from "./reference.js?v=v2.6-naturaldesc-20260707";
+import { createSettingsFeature } from "./settings.js?v=v2.6-naturaldesc-20260707";
+import { createInitialState } from "./state.js?v=v2.6-naturaldesc-20260707";
+import { createDetailerFeature } from "./detailers.js?v=v2.6-naturaldesc-20260707";
+import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.6-naturaldesc-20260707";
+import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-naturaldesc-20260707";
 
 (() => {
   "use strict";
@@ -639,6 +639,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situati
       camera_prompt: value("#cameraPrompt", ""),
       lighting_prompt: value("#lightingPrompt", ""),
       natural_description: value("#naturalDescription", ""),
+      natural_description_enabled: checked("#naturalDescToggle"),
       official_loras: loras.collectOfficial(),
       official_lora_preset: loras.collectOfficialPreset(),
       turbo_restore_settings: loras.collectTurboRestoreSettings(),
