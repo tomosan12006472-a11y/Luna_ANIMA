@@ -25,6 +25,10 @@ ComfyUI向けスマホ画像生成パネル(暗室UI)。port 51031 / PIN env `AN
 
 意図的にpayloadを変える機能追加では: 変更前に `tools/payload_regression_check.py --base HEAD` を回す → 実装 → 再実行して**意図したケースだけ**差分が出ることを確認 → `anima_cases()` のマトリクスに新機能のケースを追加する。
 
+## 双子repoとの同期
+
+`D:\AI\SAA_claude` と共有ファイルを持つ(一覧は `tools/twin_sync_manifest.json`)。**manifest記載のファイルを変更したら、横展開が必要かを完了報告で必ず言及**すること。片側だけの変更は `tools/twin_sync_check.py` がDRIFTとして検知する(横展開完了後にClaude側が `--update` でベースラインを更新する)。
+
 ## 作法
 
 - テストはstdlib unittestのみ。**依存追加・pip install・venv作成は禁止**(.venvはClaude側が管理)
