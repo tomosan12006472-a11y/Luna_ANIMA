@@ -4,14 +4,14 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.3-llama-autostart-20260704";
+} from "./dom.js?v=v2.4-history-split-20260706";
 import {
   parsePromptTags,
   promptExcerpt,
   promptItemPrompt,
   promptItemTagsText,
   promptItemTitle,
-} from "./prompt-library-utils.js?v=v2.3-llama-autostart-20260704";
+} from "./prompt-library-utils.js?v=v2.4-history-split-20260706";
 
 export function createPositivePromptsFeature({
   api,

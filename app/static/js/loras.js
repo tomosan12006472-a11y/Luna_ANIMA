@@ -6,7 +6,7 @@ import {
   numberValue,
   setChecked,
   setValue,
-} from "./dom.js?v=v2.3-llama-autostart-20260704";
+} from "./dom.js?v=v2.4-history-split-20260706";
 
 function normalizeLoraApplication(value) {
   const raw = String(value || "model_clip").toLowerCase();

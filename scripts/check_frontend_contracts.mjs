@@ -260,6 +260,7 @@ const requestBuilderFiles = [
   "app/static/js/history-reuse-data.js",
   "app/static/js/reference.js",
   "app/static/js/history.js",
+  "app/static/js/history-summaries.js",
   "app/static/js/detailers.js",
 ];
 const payloadKeys = [

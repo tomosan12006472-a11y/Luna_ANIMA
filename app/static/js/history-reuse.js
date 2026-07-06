@@ -1,6 +1,6 @@
-import { createHistoryRequestFeature } from "./history-request.js?v=v2.3-llama-autostart-20260704";
-import { createHistoryReuseDataFeature } from "./history-reuse-data.js?v=v2.3-llama-autostart-20260704";
-import { createHistoryTextFeature } from "./history-text.js?v=v2.3-llama-autostart-20260704";
+import { createHistoryRequestFeature } from "./history-request.js?v=v2.4-history-split-20260706";
+import { createHistoryReuseDataFeature } from "./history-reuse-data.js?v=v2.4-history-split-20260706";
+import { createHistoryTextFeature } from "./history-text.js?v=v2.4-history-split-20260706";
 
 export function createHistoryReuseFeature({
   state,

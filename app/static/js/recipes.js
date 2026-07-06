@@ -1,4 +1,4 @@
-import { $, escapePathSegment, text } from "./dom.js?v=v2.3-llama-autostart-20260704";
+import { $, escapePathSegment, text } from "./dom.js?v=v2.4-history-split-20260706";
 
 export function createRecipesFeature({
   api,

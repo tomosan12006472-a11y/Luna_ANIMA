@@ -1,4 +1,4 @@
-import { $, numberValue, value } from "./dom.js?v=v2.3-llama-autostart-20260704";
+import { $, numberValue, value } from "./dom.js?v=v2.4-history-split-20260706";
 
 export function createDynamicPromptFeature({
   api,
