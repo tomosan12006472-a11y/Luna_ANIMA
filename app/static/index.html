@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060403">
   <title>Luna ANIMA</title>
-  <link rel="stylesheet" href="/static/styles.css?v=v2.4-history-split-20260706">
+  <link rel="stylesheet" href="/static/styles.css?v=v2.5-situations-20260706">
 </head>
 <body>
   <div id="safelight" aria-hidden="true"></div>
@@ -287,6 +287,21 @@
 
         <section class="drawer-panel hidden" id="promptToolsBatch" data-workbench-panel="batch" role="tabpanel" hidden>
           <div class="assist-panel-head"><span class="lbl">一括露光</span><span class="lbl">BATCH</span></div>
+          <div class="grid2">
+            <label class="field"><span class="lbl">SITUATION THEME</span><input id="situationTheme" type="text" placeholder="テーマ例: 夏祭りデート / 雨の帰り道"></label>
+            <label class="field"><span class="lbl">COUNT</span>
+              <select id="situationCount">
+                <option value="4">4</option>
+                <option value="8" selected>8</option>
+                <option value="12">12</option>
+                <option value="20">20</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" class="ghost" data-action="situation-generate">ローカルLLMでネタ出し</button>
+            <button type="button" class="ghost" data-action="batch-download">.txt保存</button>
+          </div>
           <label class="field"><span class="lbl">PROMPTS</span>
             <textarea id="batchPrompts" rows="6" placeholder="1行につき1枚露光。#で始まる行は無視"></textarea>
           </label>
@@ -847,7 +862,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/static/ui.js?v=v2.4-history-split-20260706"></script>
-  <script src="/static/app.js?v=v2.4-history-split-20260706"></script>
+  <script src="/static/ui.js?v=v2.5-situations-20260706"></script>
+  <script src="/static/app.js?v=v2.5-situations-20260706"></script>
 </body>
 </html>

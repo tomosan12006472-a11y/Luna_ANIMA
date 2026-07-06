@@ -5,8 +5,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.4-history-split-20260706";
-import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.4-history-split-20260706";
+} from "./dom.js?v=v2.5-situations-20260706";
+import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.5-situations-20260706";
 
 const EMPTY_SLOT_LABELS = {
   character1: "未選択",

@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import Cookie, FastAPI
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 
 from . import comfy_client
 from .anima_adapter import load_settings
@@ -22,6 +24,7 @@ from .config import ROOT_DIR, validate_startup_security
 from .generation_helpers import reset_comfy_cache_for_character_prompt
 from .generation_prepare import history_page_with_flags, refresh_pending_history_items
 from .history_store import history_collection_revision, lite_history_item
+from .prompt_converter import generate_situation_lines
 from .responses import CachedStaticFiles, cached_file_response, resolve_public_save_finish, resolve_public_save_watermark
 from .schemas import (
     DynamicPromptPreviewRequest,
@@ -43,6 +46,26 @@ from .schemas import (
     RecipeRequest,
     SettingsRequest,
 )
+from .settings_store import load_app_settings
+
+
+class SituationPromptRequest(BaseModel):
+    theme: str = Field("", max_length=200)
+    count: int = Field(8, ge=1, le=20)
+    rating: str = "safe"
+    notes: str = Field("", max_length=1000)
+
+
+def prompt_situations(data: SituationPromptRequest, anima_claude_session: str | None = Cookie(default=None)) -> JSONResponse:
+    require_auth(anima_claude_session)
+    result = generate_situation_lines(
+        load_app_settings().get("prompt_converter"),
+        theme=data.theme,
+        count=data.count,
+        rating=data.rating or "safe",
+        notes=data.notes,
+    )
+    return JSONResponse(status_code=200 if result.get("ok") else int(result.get("status") or 502), content=result)
 
 
 def include_routers(app: FastAPI) -> None:
@@ -70,6 +93,7 @@ def create_app() -> FastAPI:
     else:
         app.on_event("startup")(validate_startup_security)
     include_routers(app)
+    app.add_api_route("/api/prompts/situations", prompt_situations, methods=["POST"])
     return app
 
 

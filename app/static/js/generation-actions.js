@@ -3,7 +3,7 @@ import {
   checked,
   setChecked,
   text,
-} from "./dom.js?v=v2.4-history-split-20260706";
+} from "./dom.js?v=v2.5-situations-20260706";
 
 export function createGenerationActionsFeature({
   api,

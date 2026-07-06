@@ -22,6 +22,12 @@ PROVIDER_DEFAULT_URLS = {
 SCORE_TAG_RE = re.compile(r"^[\(\[\{]*score_\d+(?:_up)?(?::[0-9.]+)?[\)\]\}]*$", re.IGNORECASE)
 LORA_RE = re.compile(r"<\s*lora:[^>]+>", re.IGNORECASE)
 WILDCARD_RE = re.compile(r"__[^_\n]+__")
+SITUATION_SYSTEM_PROMPT_TEMPLATE = (
+    "あなたはdanbooruタグ形式の画像生成プロンプト職人です。テーマ『{theme}』のシチュエーションを{count}行、1行につき1シチュエーションで出力してください。"
+    "各行は英語小文字のdanbooruタグをカンマ区切りで6〜12個: 場所、時間帯/光、ポーズ、表情、服装、構図(close-up/upper body/full body等)の要素を含めること。"
+    "キャラクター名・画風タグ・品質タグ(masterpiece等)・rating系タグは書かない(システム側で付与済み)。内容はrating={rating}の範囲に収める。"
+    "行頭に番号・記号・引用符を付けない。タグ以外の説明文を出力しない。{count}行で、場所・時間帯・距離感が偏らないよう散らすこと。"
+)
 
 
 def _desktop_shortcut() -> str:
@@ -407,6 +413,82 @@ def _chat_completion(config: dict[str, Any], model: str, source_text: str, mode:
     content = message.get("content") if isinstance(message, dict) else ""
     reasoning_content = message.get("reasoning_content") if isinstance(message, dict) else ""
     return _parse_json_object(str(content or reasoning_content or ""))
+
+
+def _situation_system_prompt(*, theme: str, count: int, rating: str, notes: str) -> str:
+    prompt = SITUATION_SYSTEM_PROMPT_TEMPLATE.format(theme=theme, count=count, rating=rating)
+    if notes:
+        prompt = f"{prompt}\n追加の制約: {notes}"
+    return prompt
+
+
+def _parse_situation_lines(text: Any, count: int) -> list[str]:
+    lines: list[str] = []
+    for raw_line in str(text or "").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("```"):
+            continue
+        line = re.sub(r"^(?:\d+\.\s*|[-*]\s*)", "", line).strip()
+        line = line.strip("\"'`").strip()
+        if not line:
+            continue
+        lines.append(line)
+        if len(lines) >= count:
+            break
+    return lines
+
+
+def generate_situation_lines(settings: Any, *, theme: str, count: int, rating: str, notes: str) -> dict[str, Any]:
+    config = sanitize_prompt_converter_settings(settings)
+    next_theme = str(theme or "").strip()
+    next_count = _clamp_int(count, 8, 1, 20)
+    next_rating = str(rating or "safe").strip() or "safe"
+    next_notes = str(notes or "").strip()
+    if not config["enabled"]:
+        return {"ok": False, "status": 400, "message": "Prompt converter is disabled."}
+    if not next_theme:
+        return {"ok": False, "status": 400, "message": "テーマが空です。"}
+
+    status = _ensure_ready(config)
+    if not status.get("reachable"):
+        return {"ok": False, "status": 502, "stage": "situation_provider", "message": status.get("message") or "Local prompt converter API is not reachable.", "provider_status": status}
+    models = status.get("models") if isinstance(status.get("models"), list) else []
+    model = str(config.get("model") or "auto")
+    if model == "auto":
+        model = str(models[0] if models else "")
+    if not model:
+        return {"ok": False, "status": 502, "stage": "situation_model", "message": "Prompt converter model is not loaded.", "provider_status": status}
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": _situation_system_prompt(theme=next_theme, count=next_count, rating=next_rating, notes=next_notes)},
+            {"role": "user", "content": f"テーマ『{next_theme}』で{next_count}行、出力を開始してください。"},
+        ],
+        "temperature": 0.9,
+        "max_tokens": max(480, next_count * 48),
+        "stream": False,
+    }
+    try:
+        data = _json_request("POST", _route(config, "chat/completions"), payload, config, float(config["timeout_sec"]))
+        choices = data.get("choices") if isinstance(data, dict) else None
+        if not isinstance(choices, list) or not choices:
+            raise ValueError("situation response did not include choices")
+        message = choices[0].get("message") if isinstance(choices[0], dict) else {}
+        content = message.get("content") if isinstance(message, dict) else ""
+        reasoning_content = message.get("reasoning_content") if isinstance(message, dict) else ""
+        lines = _parse_situation_lines(str(content or reasoning_content or ""), next_count)
+    except (error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        return {"ok": False, "status": 502, "stage": "situation_generate", "message": str(exc), "provider_status": status}
+
+    if not lines:
+        return {"ok": False, "status": 502, "stage": "situation_parse", "message": "LLM応答からシチュエーション行を抽出できませんでした。", "provider_status": status}
+    return {
+        "ok": True,
+        "lines": lines,
+        "provider": config["provider"],
+        "model": model,
+    }
 
 
 def convert_prompt_text(

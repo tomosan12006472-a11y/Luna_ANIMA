@@ -1,4 +1,4 @@
-import { clone, setChecked, text } from "./dom.js?v=v2.4-history-split-20260706";
+import { clone, setChecked, text } from "./dom.js?v=v2.5-situations-20260706";
 
 const SNAPSHOT_KEYS = [
   "official_loras",

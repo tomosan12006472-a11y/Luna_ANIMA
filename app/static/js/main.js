@@ -1,7 +1,7 @@
-import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.4-history-split-20260706";
-import { dispatchAction, registerActions } from "./actions.js?v=v2.4-history-split-20260706";
-import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.4-history-split-20260706";
-import { onDomReady } from "./bootstrap.js?v=v2.4-history-split-20260706";
+import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.5-situations-20260706";
+import { dispatchAction, registerActions } from "./actions.js?v=v2.5-situations-20260706";
+import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.5-situations-20260706";
+import { onDomReady } from "./bootstrap.js?v=v2.5-situations-20260706";
 import {
   $,
   $$,
@@ -11,25 +11,25 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.4-history-split-20260706";
-import { createAssistHubFeature } from "./assist-hub.js?v=v2.4-history-split-20260706";
-import { createCharacterFeature } from "./characters.js?v=v2.4-history-split-20260706";
-import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.4-history-split-20260706";
-import { createGenerationFormFeature } from "./generation-form.js?v=v2.4-history-split-20260706";
-import { createHistoryFeature } from "./history.js?v=v2.4-history-split-20260706";
-import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.4-history-split-20260706";
-import { createI2iFeature } from "./i2i.js?v=v2.4-history-split-20260706";
-import { createLoraFeature } from "./loras.js?v=v2.4-history-split-20260706";
-import { createPromptRandomUi } from "./prompt-random.js?v=v2.4-history-split-20260706";
-import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.4-history-split-20260706";
-import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.4-history-split-20260706";
-import { createQueueFeature } from "./queue.js?v=v2.4-history-split-20260706";
-import { createReferenceFeature } from "./reference.js?v=v2.4-history-split-20260706";
-import { createSettingsFeature } from "./settings.js?v=v2.4-history-split-20260706";
-import { createInitialState } from "./state.js?v=v2.4-history-split-20260706";
-import { createDetailerFeature } from "./detailers.js?v=v2.4-history-split-20260706";
-import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.4-history-split-20260706";
-import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.4-history-split-20260706";
+} from "./dom.js?v=v2.5-situations-20260706";
+import { createAssistHubFeature } from "./assist-hub.js?v=v2.5-situations-20260706";
+import { createCharacterFeature } from "./characters.js?v=v2.5-situations-20260706";
+import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.5-situations-20260706";
+import { createGenerationFormFeature } from "./generation-form.js?v=v2.5-situations-20260706";
+import { createHistoryFeature } from "./history.js?v=v2.5-situations-20260706";
+import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.5-situations-20260706";
+import { createI2iFeature } from "./i2i.js?v=v2.5-situations-20260706";
+import { createLoraFeature } from "./loras.js?v=v2.5-situations-20260706";
+import { createPromptRandomUi } from "./prompt-random.js?v=v2.5-situations-20260706";
+import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.5-situations-20260706";
+import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.5-situations-20260706";
+import { createQueueFeature } from "./queue.js?v=v2.5-situations-20260706";
+import { createReferenceFeature } from "./reference.js?v=v2.5-situations-20260706";
+import { createSettingsFeature } from "./settings.js?v=v2.5-situations-20260706";
+import { createInitialState } from "./state.js?v=v2.5-situations-20260706";
+import { createDetailerFeature } from "./detailers.js?v=v2.5-situations-20260706";
+import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.5-situations-20260706";
+import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situations-20260706";
 
 (() => {
   "use strict";
@@ -237,6 +237,94 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.4-history
       choices: [{ label: `${count}枚 露光する`, value: "yes", kind: "primary" }],
     });
     return choice === "yes";
+  }
+
+  function situationProviderLabel(data = {}) {
+    const provider = typeof data.provider === "object" ? data.provider?.provider : data.provider;
+    const model = data.model || (typeof data.provider === "object" ? data.provider?.model : "");
+    return `${provider || "provider"}:${model || "model"}`;
+  }
+
+  async function applySituationLines(theme, data = {}) {
+    const lines = Array.isArray(data.lines) ? data.lines.map((line) => String(line || "").trim()).filter(Boolean) : [];
+    if (!lines.length) {
+      UI.toast("生成されたシチュエーション行がありません", "error");
+      text("#batchStatus", "生成されたシチュエーション行がありません");
+      return false;
+    }
+    const block = [`# ${theme} / ${situationProviderLabel(data)}`, ...lines].join("\n");
+    const current = value("#batchPrompts", "");
+    let mode = "replace";
+    if (current.trim()) {
+      const choice = await UI.ask({
+        title: "一括露光テキスト",
+        message: "既存の内容があります。生成結果をどう入れますか?",
+        choices: [
+          { label: "置換", value: "replace", kind: "primary" },
+          { label: "末尾に追加", value: "append" },
+        ],
+      });
+      if (!choice) return null;
+      mode = choice;
+    }
+    setValue("#batchPrompts", mode === "append" ? `${current.replace(/\s+$/, "")}\n${block}` : block);
+    text("#batchStatus", `${lines.length}行を${mode === "append" ? "追加" : "反映"}しました`);
+    return true;
+  }
+
+  async function generateSituations() {
+    const theme = value("#situationTheme", "").trim();
+    if (!theme) {
+      UI.toast("テーマを入力してください", "error");
+      text("#batchStatus", "テーマを入力してください");
+      return;
+    }
+    const button = document.querySelector('[data-action="situation-generate"]');
+    button?.setAttribute("disabled", "disabled");
+    text("#batchStatus", "LLMで生成中…");
+    try {
+      const data = await api("/api/prompts/situations", {
+        method: "POST",
+        body: JSON.stringify({
+          theme,
+          count: Number(value("#situationCount", "8")) || 8,
+          rating: UI.segValue("#ratingSeg", "rating") || "safe",
+          notes: "",
+        }),
+      });
+      const applied = await applySituationLines(theme, data);
+      if (applied) UI.toast("シチュエーションを生成しました");
+      else if (applied === null) text("#batchStatus", "キャンセルしました");
+    } catch (error) {
+      const message = errorMessage(error);
+      text("#batchStatus", message);
+      UI.toast(message, "error");
+    } finally {
+      button?.removeAttribute("disabled");
+    }
+  }
+
+  function batchDownloadName(now = new Date()) {
+    const pad = (number) => String(number).padStart(2, "0");
+    return `situations_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.txt`;
+  }
+
+  function downloadBatchPrompts() {
+    const content = value("#batchPrompts", "");
+    if (!content.trim()) {
+      UI.toast("保存する一括テキストがありません", "error");
+      text("#batchStatus", "保存する一括テキストがありません");
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = batchDownloadName();
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    text("#batchStatus", `${link.download} を保存しました`);
   }
 
   async function batchExpose() {
@@ -554,6 +642,8 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.4-history
         if (state.detailItem) historyReuse.applyHistoryToForm(state.detailItem);
       },
       "frame-to-i2i": () => i2i.setFromHistoryItem(state.detailItem),
+      "situation-generate": () => generateSituations(),
+      "batch-download": () => downloadBatchPrompts(),
       "batch-expose": () => batchExpose(),
     });
     registerActions(promptPresets.actions);

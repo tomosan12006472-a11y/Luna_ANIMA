@@ -7,7 +7,7 @@ import {
   formatDate,
   modelFileName,
   text,
-} from "./dom.js?v=v2.4-history-split-20260706";
+} from "./dom.js?v=v2.5-situations-20260706";
 import {
   backgroundReferenceSummary,
   comfyCacheResetSummary,
@@ -21,7 +21,7 @@ import {
   officialLorasSummary,
   promptRandomSummary,
   referenceModulesSummary,
-} from "./history-summaries.js?v=v2.4-history-split-20260706";
+} from "./history-summaries.js?v=v2.5-situations-20260706";
 
 const CONTACT_LIMIT = 24;
 const ACTIVE_STATUSES = new Set(["queued", "running"]);

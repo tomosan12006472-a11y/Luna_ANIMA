@@ -1,5 +1,5 @@
-import { $, text, value } from "./dom.js?v=v2.4-history-split-20260706";
-import { promptExcerpt } from "./prompt-library-utils.js?v=v2.4-history-split-20260706";
+import { $, text, value } from "./dom.js?v=v2.5-situations-20260706";
+import { promptExcerpt } from "./prompt-library-utils.js?v=v2.5-situations-20260706";
 
 const SCORE_TAG_RE = /^[([{]*score_\d+(?:_up)?(?::[0-9.]+)?[\])}]*$/i;
 
