@@ -268,7 +268,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situati
       mode = choice;
     }
     setValue("#batchPrompts", mode === "append" ? `${current.replace(/\s+$/, "")}\n${block}` : block);
-    text("#batchStatus", `${lines.length}行を${mode === "append" ? "追加" : "反映"}しました`);
+    text("#batchStatus", `${lines.length}行を受信 — 「この一覧で露光」で1行1枚ずつ生成します`);
     return true;
   }
 
@@ -391,6 +391,28 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situati
       UI.toast("txtを読み込めませんでした", "error");
     };
     reader.readAsText(file);
+  }
+
+  async function generateFromExposeButton(target) {
+    if (target?.id === "exposeBtn") {
+      const lines = batchPromptLines();
+      if (lines.length) {
+        const choice = await UI.ask({
+          title: "一括リストがあります",
+          message: `道具→一括に ${lines.length}行 のリストがあります。どちらで露光しますか?`,
+          choices: [
+            { label: `一覧で露光(${lines.length}枚)`, value: "batch", kind: "primary" },
+            { label: "通常露光(リストは使わない)", value: "single" },
+          ],
+        });
+        if (choice === "batch") {
+          await batchExpose();
+          return;
+        }
+        if (choice !== "single") return;
+      }
+    }
+    await generationActions.generate();
   }
 
   function applySettingsToForm(settings = {}, defaults = state.defaults) {
@@ -657,7 +679,10 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.5-situati
     registerActions(settingsFeature.actions);
     registerActions(promptLibrary.actions);
     registerActions(detailers.actions);
-    registerActions(generationActions.actions);
+    registerActions({
+      ...generationActions.actions,
+      generate: (target) => generateFromExposeButton(target),
+    });
     registerActions(tuningControls.actions);
   }
 
