@@ -127,6 +127,27 @@
         "anima": "5bd9305c24df8cae280e4d00b80b43127e113eee6689ed3e7726eb6ac97923ff",
         "saa": "5bd9305c24df8cae280e4d00b80b43127e113eee6689ed3e7726eb6ac97923ff"
       }
+    },
+    {
+      "path": "scripts/audit_frontend_move.mjs",
+      "sha256": {
+        "anima": "31e6599eaa0c124d441f54441807bf48b20224b8928cc4a14ea03c28337793e2",
+        "saa": "31e6599eaa0c124d441f54441807bf48b20224b8928cc4a14ea03c28337793e2"
+      }
+    },
+    {
+      "path": "scripts/smoke_check.py",
+      "sha256": {
+        "anima": "7775ef3598ab1da562e0bb070671a142221ae0b042955d452fb09454d1c8f36a",
+        "saa": "7775ef3598ab1da562e0bb070671a142221ae0b042955d452fb09454d1c8f36a"
+      }
+    },
+    {
+      "path": "docs/verification-runbook.md",
+      "sha256": {
+        "anima": "7bf7b627320562a91ccc715038ec33f0ff221bd92a7b1dcda83321bab8b8ad52",
+        "saa": "7bf7b627320562a91ccc715038ec33f0ff221bd92a7b1dcda83321bab8b8ad52"
+      }
     }
   ]
 }

@@ -31,6 +31,7 @@ ComfyUI向けスマホ画像生成パネル(暗室UI)。port 51031 / PIN env `AN
 
 ## 作法
 
-- テストはstdlib unittestのみ。**依存追加・pip install・venv作成は禁止**(.venvはClaude側が管理)
+- テストはstdlib unittestのみ。**依存追加・pip install・venv作成は禁止**(既存の.venvを使う)
 - 一時ファイルはrepo直下でなくOSのTEMPへ
-- `git add -A` 禁止。コミットは原則Claude側(ユーザーが明示的に頼んだ場合のみ対象ファイルを列挙してコミット)
+- `git add -A` 禁止。**単独作業(対話セッション)では、docs/verification-runbook.md の検証階段を全て通過させた上で、対象ファイルを列挙してコミットしてよい**。Claude Codeからの委譲タスク(「実装のみ」指定)ではコミットしない
+- 大規模変更の工程は `docs/verification-runbook.md` に従う(1ステップ=1コミット、検証階段、隔離インスタンスでのsmoke、双子同期)

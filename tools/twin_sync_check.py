@@ -41,6 +41,9 @@ MONITORED_PATHS = [
     "app/face_detailer.py",
     "tools/payload_regression_check.py",
     "scripts/verify.ps1",
+    "scripts/audit_frontend_move.mjs",
+    "scripts/smoke_check.py",
+    "docs/verification-runbook.md",
 ]
 
 
