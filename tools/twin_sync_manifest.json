@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "sibling_repo": "D:\\AI\\SAA_claude",
+  "files": [
+    {
+      "path": "app/auth.py",
+      "sha256": {
+        "anima": "e02adfd7c15dffa00db09f7de5753367f3d8093295cb6e913010ec8b32681293",
+        "saa": "2aaf16784f9f1b577b31d56a283b54078b818d50e7a4a0dd500d917d06cbf044"
+      }
+    },
+    {
+      "path": "app/responses.py",
+      "sha256": {
+        "anima": "29be5f6ee854b7f54ba10174c52ad9833b7ba9fe014499da372759e67bdb0049",
+        "saa": "53ebdc01003271a63dcd064eb3ead9b9234412d5be62d6f48c10f9237e9428ec"
+      }
+    },
+    {
+      "path": "app/history_search.py",
+      "sha256": {
+        "anima": "3c02112626fb5746a4e63ff227ca182c520406adef800a8be02d43dc66927e62",
+        "saa": "5ed31a5c5ed2170952609289ccba78ec9e06f73c148345d486205a65678b856b"
+      }
+    },
+    {
+      "path": "app/prompt_converter.py",
+      "sha256": {
+        "anima": "7f847e30d9d0c5030e58be988abfc25b6ccfda3f5cd61e5408ebd79e1a530dd2",
+        "saa": "e31082e26444ce2265d3d4faf8922f5125c75158940d6e410bebc38c46d7d462"
+      }
+    },
+    {
+      "path": "app/_shared_utils.py",
+      "sha256": {
+        "anima": "2f9ed66f38ace2aff0d5e65490437516075bc189bc593e0ac0abba327fa2274a",
+        "saa": "8de7fe0596571b4b451a2571d2a562befd6d719fcd09abb774b21b9645c1b981"
+      }
+    },
+    {
+      "path": "app/output_organizer.py",
+      "sha256": {
+        "anima": "337bf73f0b624be5e051f9bddfd1b588bd662b5a009bbed88840446b2c24d36c",
+        "saa": "0157c0d9a4a935075ee359eaa09b6adb7f823e2e57ff8e65068406cce53586c9"
+      }
+    },
+    {
+      "path": "app/positive_prompt_favorites_store.py",
+      "sha256": {
+        "anima": "dc8a206be1e703af17f2f0be0f4ff375a05ffe92367114cb2ee6ded0c8987c10",
+        "saa": "90629f9bbf1bd5288786503036cc38aaaf2dd8dd8520fd80c5f54d9c1f14df1c"
+      }
+    },
+    {
+      "path": "app/character_names.py",
+      "sha256": {
+        "anima": "8c812efbd4ab880b3f51bb23c66b3a7e96bb65cc0b8813f136eb953778e913a2",
+        "saa": "8c812efbd4ab880b3f51bb23c66b3a7e96bb65cc0b8813f136eb953778e913a2"
+      }
+    },
+    {
+      "path": "app/dynamic_prompt.py",
+      "sha256": {
+        "anima": "a765c43a8096d72d69b779942fcbe90e8207aa79baac40d10be0802470378375",
+        "saa": "a765c43a8096d72d69b779942fcbe90e8207aa79baac40d10be0802470378375"
+      }
+    },
+    {
+      "path": "app/model_info_cache.py",
+      "sha256": {
+        "anima": "b8770dd59a4c55c4da5d3380ea786ba49d7b46e53abc3728c3b0793e66dafd14",
+        "saa": "b8770dd59a4c55c4da5d3380ea786ba49d7b46e53abc3728c3b0793e66dafd14"
+      }
+    },
+    {
+      "path": "app/positive_prompt_templates_store.py",
+      "sha256": {
+        "anima": "22c4bc3a4c7abf3ac34ffaa77033576a15c1aa95b669fa489df9a2260d496ee6",
+        "saa": "22c4bc3a4c7abf3ac34ffaa77033576a15c1aa95b669fa489df9a2260d496ee6"
+      }
+    },
+    {
+      "path": "app/public_save_finish.py",
+      "sha256": {
+        "anima": "c961abb2e3a1d3a0027749751f35dabaa77672b4c663b51757947ee87ccfdd37",
+        "saa": "c961abb2e3a1d3a0027749751f35dabaa77672b4c663b51757947ee87ccfdd37"
+      }
+    },
+    {
+      "path": "app/schemas/auth.py",
+      "sha256": {
+        "anima": "5cc74006ceeebd79330ac89c456bd05bbe9b3c6045ac7a7d24692f590a454714",
+        "saa": "5cc74006ceeebd79330ac89c456bd05bbe9b3c6045ac7a7d24692f590a454714"
+      }
+    },
+    {
+      "path": "app/schemas/catalog.py",
+      "sha256": {
+        "anima": "465f0015c34cb579170c09ce26e7139e15d7bd5f95b54178dda893aa54b0021e",
+        "saa": "465f0015c34cb579170c09ce26e7139e15d7bd5f95b54178dda893aa54b0021e"
+      }
+    },
+    {
+      "path": "app/schemas/settings.py",
+      "sha256": {
+        "anima": "778465159e57e79619dab45a8d0935b5ff1dac2c9a9422350bd409f52ec3bd50",
+        "saa": "778465159e57e79619dab45a8d0935b5ff1dac2c9a9422350bd409f52ec3bd50"
+      }
+    },
+    {
+      "path": "app/face_detailer.py",
+      "sha256": {
+        "anima": "c5e5348efb6cf9545b132769865b96c3945f7e411bdca573f877357a2b607e9b",
+        "saa": "52d18e8b8f734e0dabcc652d3e7b259af58fae18799e37c7b6972666bcca50ed"
+      }
+    },
+    {
+      "path": "tools/payload_regression_check.py",
+      "sha256": {
+        "anima": "4aa5734decdc5ff6f3eb5e6457fb64f74314b46a46aa9952a1d4da565509dc4d",
+        "saa": "ac35b176fc5a8bfd430674970c534bfb5830eac0200317b68410e262be0a1329"
+      }
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "sha256": {
+        "anima": "5bd9305c24df8cae280e4d00b80b43127e113eee6689ed3e7726eb6ac97923ff",
+        "saa": "5bd9305c24df8cae280e4d00b80b43127e113eee6689ed3e7726eb6ac97923ff"
+      }
+    }
+  ]
+}
