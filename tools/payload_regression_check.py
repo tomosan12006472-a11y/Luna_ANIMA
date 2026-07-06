@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import importlib
 import json
 from pathlib import Path
 import shutil
@@ -249,9 +250,24 @@ def run_dump(root: Path) -> int:
     payload_builder.build_output_subfolder = stable_subfolder
     payload_builder.build_output_prefix = stable_prefix
 
+    # c70feda以降 payload_builder は catalog を re-export しない。
+    # 新旧どちらのコードレイアウト(base側チェックアウト含む)でも動くよう順に探す。
+    catalog = getattr(payload_builder, "catalog", None)
+    if catalog is None:
+        for adapter_name in ("app.anima_adapter", "app.saa_adapter"):
+            try:
+                adapter = importlib.import_module(adapter_name)
+            except Exception:
+                continue
+            catalog = getattr(adapter, "catalog", None)
+            if catalog is not None:
+                break
+    if catalog is None:
+        raise RuntimeError("character catalog not found in payload_builder / anima_adapter / saa_adapter")
+
     orig_names = sorted(
         str(getattr(entry, "display_name", "") or "")
-        for entry in getattr(payload_builder.catalog, "original", [])
+        for entry in getattr(catalog, "original", [])
         if str(getattr(entry, "display_name", "") or "")
     )[:3]
 
