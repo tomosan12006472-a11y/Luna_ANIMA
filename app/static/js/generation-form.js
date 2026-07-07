@@ -5,8 +5,9 @@ import {
   numberValue,
   setChecked,
   setValue,
+  text,
   value,
-} from "./dom.js?v=v2.7-sitsets-20260707";
+} from "./dom.js?v=v2.7-naturaldesc-20260707";
 
 const DEFAULT_MODEL = "Anima\\anima-preview3-base.safetensors";
 const DEFAULT_TEXT_ENCODER = "qwen_3_06b_base.safetensors";
@@ -89,6 +90,13 @@ export function createGenerationFormFeature({
 
   function setDynamicPromptEnabled(enabled) {
     setChecked("#dynamicEnabled", Boolean(enabled));
+  }
+
+  function clearNaturalDescription(message = "") {
+    if (!value("#naturalDescription", "").trim()) return false;
+    setValue("#naturalDescription", "");
+    if (message) text("#autoPromptStatus", message);
+    return true;
   }
 
   function collectPromptFields() {
@@ -272,6 +280,7 @@ export function createGenerationFormFeature({
     collectSeedFields,
     collectBaseRequest,
     collectRequest,
+    clearNaturalDescription,
     applySettingsBasicsToForm,
     applyHistoryBasicsToForm,
     historyHiresFix,

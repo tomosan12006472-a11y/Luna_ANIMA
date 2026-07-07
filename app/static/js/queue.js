@@ -1,4 +1,4 @@
-import { $, text } from "./dom.js?v=v2.7-sitsets-20260707";
+import { $, text } from "./dom.js?v=v2.7-naturaldesc-20260707";
 
 function fallbackErrorMessage(error) {
   return error?.data?.message || error?.data?.detail || error?.message || String(error);

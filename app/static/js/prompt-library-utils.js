@@ -1,4 +1,4 @@
-import { $, setValue, value } from "./dom.js?v=v2.7-sitsets-20260707";
+import { $, setValue, value } from "./dom.js?v=v2.7-naturaldesc-20260707";
 
 export function createPositivePromptHelpers({ updateSummaries = () => {} } = {}) {
   function insertPositivePromptText(insertText) {

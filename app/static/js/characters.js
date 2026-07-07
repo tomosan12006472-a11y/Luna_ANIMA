@@ -5,8 +5,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.7-sitsets-20260707";
-import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.7-sitsets-20260707";
+} from "./dom.js?v=v2.7-naturaldesc-20260707";
+import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.7-naturaldesc-20260707";
 
 const EMPTY_SLOT_LABELS = {
   character1: "未選択",
@@ -21,6 +21,7 @@ export function createCharacterFeature({
   UI = window.UI,
   errorMessage = (error) => error?.message || String(error),
   updateSummaries = () => {},
+  onSlotChanged = () => {},
 } = {}) {
   function slotRequestValue(slotName) {
     const item = state.slots[slotName];
@@ -84,20 +85,40 @@ export function createCharacterFeature({
     return item.promptTag || item.originalDisplayName || item.id || item.displayName || "None";
   }
 
+  function slotSignature(item) {
+    if (!item) return "";
+    return JSON.stringify([
+      item.value || "",
+      item.source || "",
+      item.id || "",
+      item.promptTag || "",
+    ]);
+  }
+
+  function notifySlotChanged(slotName, previous, next) {
+    if (slotSignature(previous) === slotSignature(next)) return;
+    onSlotChanged(slotName, { previous, next });
+  }
+
   function applyCharacterToSlot(raw, slotName = state.armedSlot) {
     const item = normalizeCharacterItem(raw);
     if (!item.displayName && !item.id) return;
-    state.slots[slotName] = {
+    const previous = state.slots[slotName] || null;
+    const next = {
       ...item,
       value: valueForSlot(slotName, item),
     };
+    state.slots[slotName] = next;
     renderSlots();
+    notifySlotChanged(slotName, previous, next);
     updateSummaries();
   }
 
   function clearSlot(slotName = state.armedSlot) {
+    const previous = state.slots[slotName] || null;
     state.slots[slotName] = null;
     renderSlots();
+    notifySlotChanged(slotName, previous, null);
     updateSummaries();
   }
 
@@ -106,8 +127,11 @@ export function createCharacterFeature({
   }
 
   function setRandomSlot(slotName = state.armedSlot) {
-    state.slots[slotName] = randomSlotItem(slotName);
+    const previous = state.slots[slotName] || null;
+    const next = randomSlotItem(slotName);
+    state.slots[slotName] = next;
     renderSlots();
+    notifySlotChanged(slotName, previous, next);
     updateSummaries();
     UI.toast(`${slotShortLabel(slotName)} をRandomにしました`);
   }

@@ -1,4 +1,4 @@
-import { $, numberValue, value } from "./dom.js?v=v2.7-sitsets-20260707";
+import { $, numberValue, value } from "./dom.js?v=v2.7-naturaldesc-20260707";
 
 export function createDynamicPromptFeature({
   api,
