@@ -1,4 +1,4 @@
-import { clone, setChecked, text } from "./dom.js?v=v2.6-naturaldesc-20260707";
+import { clone, setChecked, text } from "./dom.js?v=v2.7-sitsets-20260707";
 
 const SNAPSHOT_KEYS = [
   "official_loras",

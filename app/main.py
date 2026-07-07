@@ -47,6 +47,13 @@ from .schemas import (
     SettingsRequest,
 )
 from .settings_store import load_app_settings
+from .situation_sets_store import (
+    add_situation_set,
+    delete_situation_set,
+    list_situation_sets,
+    mark_situation_set_used,
+    update_situation_set,
+)
 
 
 class SituationPromptRequest(BaseModel):
@@ -54,6 +61,19 @@ class SituationPromptRequest(BaseModel):
     count: int = Field(8, ge=1, le=20)
     rating: str = "safe"
     notes: str = Field("", max_length=1000)
+
+
+class SituationSetRequest(BaseModel):
+    name: str | None = Field(default=None, max_length=120)
+    lines: list[str] | None = None
+    text: str | None = Field(default=None, max_length=30000)
+
+    def requested_lines(self) -> list[str] | None:
+        if self.lines is not None:
+            return self.lines
+        if self.text is not None:
+            return self.text.splitlines()
+        return None
 
 
 def prompt_situations(data: SituationPromptRequest, anima_claude_session: str | None = Cookie(default=None)) -> JSONResponse:
@@ -66,6 +86,52 @@ def prompt_situations(data: SituationPromptRequest, anima_claude_session: str | 
         notes=data.notes,
     )
     return JSONResponse(status_code=200 if result.get("ok") else int(result.get("status") or 502), content=result)
+
+
+def situation_sets(anima_claude_session: str | None = Cookie(default=None)) -> dict[str, Any]:
+    require_auth(anima_claude_session)
+    payload = list_situation_sets()
+    return {"ok": True, "count": len(payload["items"]), **payload}
+
+
+def post_situation_set(data: SituationSetRequest, anima_claude_session: str | None = Cookie(default=None)) -> JSONResponse:
+    require_auth(anima_claude_session)
+    try:
+        item = add_situation_set(data.name or "", data.requested_lines() or [])
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"ok": False, "status": 400, "stage": "situation_set_add", "message": str(exc)})
+    payload = list_situation_sets()
+    return JSONResponse(status_code=201, content={"ok": True, "item": item, "count": len(payload["items"]), **payload})
+
+
+def put_situation_set(situation_set_id: str, data: SituationSetRequest, anima_claude_session: str | None = Cookie(default=None)) -> JSONResponse:
+    require_auth(anima_claude_session)
+    try:
+        item = update_situation_set(
+            situation_set_id,
+            name=data.name,
+            lines=data.requested_lines(),
+        )
+    except KeyError:
+        return JSONResponse(status_code=404, content={"ok": False, "status": 404, "stage": "situation_set_update", "message": "Situation set not found"})
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"ok": False, "status": 400, "stage": "situation_set_update", "message": str(exc)})
+    payload = list_situation_sets()
+    return JSONResponse(status_code=200, content={"ok": True, "item": item, "count": len(payload["items"]), **payload})
+
+
+def delete_situation_set_route(situation_set_id: str, anima_claude_session: str | None = Cookie(default=None)) -> dict[str, Any]:
+    require_auth(anima_claude_session)
+    return {"ok": True, "removed": delete_situation_set(situation_set_id)}
+
+
+def use_situation_set(situation_set_id: str, anima_claude_session: str | None = Cookie(default=None)) -> JSONResponse:
+    require_auth(anima_claude_session)
+    try:
+        item = mark_situation_set_used(situation_set_id)
+    except KeyError:
+        return JSONResponse(status_code=404, content={"ok": False, "status": 404, "stage": "situation_set_used", "message": "Situation set not found"})
+    return JSONResponse(status_code=200, content={"ok": True, "item": item})
 
 
 def include_routers(app: FastAPI) -> None:
@@ -94,6 +160,11 @@ def create_app() -> FastAPI:
         app.on_event("startup")(validate_startup_security)
     include_routers(app)
     app.add_api_route("/api/prompts/situations", prompt_situations, methods=["POST"])
+    app.add_api_route("/api/situation-sets", situation_sets, methods=["GET"])
+    app.add_api_route("/api/situation-sets", post_situation_set, methods=["POST"])
+    app.add_api_route("/api/situation-sets/{situation_set_id}", put_situation_set, methods=["PUT"])
+    app.add_api_route("/api/situation-sets/{situation_set_id}", delete_situation_set_route, methods=["DELETE"])
+    app.add_api_route("/api/situation-sets/{situation_set_id}/used", use_situation_set, methods=["POST"])
     return app
 
 
@@ -134,6 +205,7 @@ __all__ = [
     "RecipeRequest",
     "SESSIONS",
     "SettingsRequest",
+    "SituationSetRequest",
     "app",
     "cached_file_response",
     "create_app",

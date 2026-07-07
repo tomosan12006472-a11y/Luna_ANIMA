@@ -1,7 +1,7 @@
-import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.6-naturaldesc-20260707";
-import { dispatchAction, registerActions } from "./actions.js?v=v2.6-naturaldesc-20260707";
-import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.6-naturaldesc-20260707";
-import { onDomReady } from "./bootstrap.js?v=v2.6-naturaldesc-20260707";
+import { createApiClient, errorMessage, isUnauthorized } from "./api.js?v=v2.7-sitsets-20260707";
+import { dispatchAction, registerActions } from "./actions.js?v=v2.7-sitsets-20260707";
+import { createAppShell, exitToLogin } from "./app-shell.js?v=v2.7-sitsets-20260707";
+import { onDomReady } from "./bootstrap.js?v=v2.7-sitsets-20260707";
 import {
   $,
   $$,
@@ -11,25 +11,26 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.6-naturaldesc-20260707";
-import { createAssistHubFeature } from "./assist-hub.js?v=v2.6-naturaldesc-20260707";
-import { createCharacterFeature } from "./characters.js?v=v2.6-naturaldesc-20260707";
-import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.6-naturaldesc-20260707";
-import { createGenerationFormFeature } from "./generation-form.js?v=v2.6-naturaldesc-20260707";
-import { createHistoryFeature } from "./history.js?v=v2.6-naturaldesc-20260707";
-import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.6-naturaldesc-20260707";
-import { createI2iFeature } from "./i2i.js?v=v2.6-naturaldesc-20260707";
-import { createLoraFeature } from "./loras.js?v=v2.6-naturaldesc-20260707";
-import { createPromptRandomUi } from "./prompt-random.js?v=v2.6-naturaldesc-20260707";
-import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.6-naturaldesc-20260707";
-import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.6-naturaldesc-20260707";
-import { createQueueFeature } from "./queue.js?v=v2.6-naturaldesc-20260707";
-import { createReferenceFeature } from "./reference.js?v=v2.6-naturaldesc-20260707";
-import { createSettingsFeature } from "./settings.js?v=v2.6-naturaldesc-20260707";
-import { createInitialState } from "./state.js?v=v2.6-naturaldesc-20260707";
-import { createDetailerFeature } from "./detailers.js?v=v2.6-naturaldesc-20260707";
-import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.6-naturaldesc-20260707";
-import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-naturaldesc-20260707";
+} from "./dom.js?v=v2.7-sitsets-20260707";
+import { createAssistHubFeature } from "./assist-hub.js?v=v2.7-sitsets-20260707";
+import { createCharacterFeature } from "./characters.js?v=v2.7-sitsets-20260707";
+import { createGenerationActionsFeature } from "./generation-actions.js?v=v2.7-sitsets-20260707";
+import { createGenerationFormFeature } from "./generation-form.js?v=v2.7-sitsets-20260707";
+import { createHistoryFeature } from "./history.js?v=v2.7-sitsets-20260707";
+import { createHistoryReuseFeature } from "./history-reuse.js?v=v2.7-sitsets-20260707";
+import { createI2iFeature } from "./i2i.js?v=v2.7-sitsets-20260707";
+import { createLoraFeature } from "./loras.js?v=v2.7-sitsets-20260707";
+import { createPromptRandomUi } from "./prompt-random.js?v=v2.7-sitsets-20260707";
+import { createPromptLibraryFeature } from "./prompt-library.js?v=v2.7-sitsets-20260707";
+import { createSituationSetsFeature } from "./situation-sets.js?v=v2.7-sitsets-20260707";
+import { createPromptPresetsFeature } from "./prompt-presets.js?v=v2.7-sitsets-20260707";
+import { createQueueFeature } from "./queue.js?v=v2.7-sitsets-20260707";
+import { createReferenceFeature } from "./reference.js?v=v2.7-sitsets-20260707";
+import { createSettingsFeature } from "./settings.js?v=v2.7-sitsets-20260707";
+import { createInitialState } from "./state.js?v=v2.7-sitsets-20260707";
+import { createDetailerFeature } from "./detailers.js?v=v2.7-sitsets-20260707";
+import { addMetaRow, characterSummary, fillSelect } from "./render-helpers.js?v=v2.7-sitsets-20260707";
+import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.7-sitsets-20260707";
 
 (() => {
   "use strict";
@@ -188,6 +189,12 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-natural
     applyHistoryReuseData: (data) => historyReuse.applyHistoryReuseData(data),
     reuseDataFromRequest: (request) => historyReuse.reuseDataFromRequest(request),
   });
+  const situationSets = createSituationSetsFeature({
+    api,
+    state,
+    UI,
+    errorMessage,
+  });
   const appShell = createAppShell({
     api,
     state,
@@ -268,7 +275,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-natural
       mode = choice;
     }
     setValue("#batchPrompts", mode === "append" ? `${current.replace(/\s+$/, "")}\n${block}` : block);
-    text("#batchStatus", `${lines.length}行を受信 — 「この一覧で露光」で1行1枚ずつ生成します`);
+    text("#batchStatus", `${lines.length}行を受信 — 「この一覧で露光」で1行1枚ずつ生成します。保存するには『★ シチュ集を保存』`);
     return true;
   }
 
@@ -679,6 +686,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-natural
     registerActions(queue.actions);
     registerActions(settingsFeature.actions);
     registerActions(promptLibrary.actions);
+    registerActions(situationSets.actions);
     registerActions(detailers.actions);
     registerActions({
       ...generationActions.actions,
@@ -702,6 +710,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-natural
     queue.bindEvents();
     settingsFeature.bindEvents();
     promptLibrary.bindEvents();
+    situationSets.bindEvents();
     assistHub.bindEvents();
     detailers.bindEvents();
 
@@ -737,6 +746,7 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.6-natural
         if (action === "save-auto-prompts") text("#autoPromptStatus", errorMessage(error));
         if (["save-defaults", "reset-defaults", "reload-models", "reload-ui"].includes(action)) text("#settingsStatus", errorMessage(error));
         if (["save-recipe", "open-recipes"].includes(action)) text("#recipeStatus", errorMessage(error));
+        if (["save-situation-set", "open-situation-sets"].includes(action)) text("#batchStatus", errorMessage(error));
         if (["open-queue", "queue-refresh", "queue-interrupt"].includes(action)) text("#queueStatus", errorMessage(error));
         if (action === "history-refresh") text("#contactCount", "更新失敗");
       });

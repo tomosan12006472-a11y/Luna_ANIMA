@@ -4,14 +4,14 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.6-naturaldesc-20260707";
+} from "./dom.js?v=v2.7-sitsets-20260707";
 import {
   parsePromptTags,
   promptExcerpt,
   promptItemPrompt,
   promptItemTagsText,
   promptItemTitle,
-} from "./prompt-library-utils.js?v=v2.6-naturaldesc-20260707";
+} from "./prompt-library-utils.js?v=v2.7-sitsets-20260707";
 
 export function createPositivePromptsFeature({
   api,

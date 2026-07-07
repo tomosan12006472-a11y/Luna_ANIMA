@@ -1,4 +1,4 @@
-import { $, setValue, text, value } from "./dom.js?v=v2.6-naturaldesc-20260707";
+import { $, setValue, text, value } from "./dom.js?v=v2.7-sitsets-20260707";
 
 export function createPromptDictionaryFeature({
   api,

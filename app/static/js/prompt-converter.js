@@ -1,5 +1,5 @@
-import { $, text, value } from "./dom.js?v=v2.6-naturaldesc-20260707";
-import { promptExcerpt } from "./prompt-library-utils.js?v=v2.6-naturaldesc-20260707";
+import { $, text, value } from "./dom.js?v=v2.7-sitsets-20260707";
+import { promptExcerpt } from "./prompt-library-utils.js?v=v2.7-sitsets-20260707";
 
 const SCORE_TAG_RE = /^[([{]*score_\d+(?:_up)?(?::[0-9.]+)?[\])}]*$/i;
 

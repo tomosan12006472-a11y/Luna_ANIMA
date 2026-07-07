@@ -6,7 +6,7 @@ import {
   numberValue,
   setChecked,
   setValue,
-} from "./dom.js?v=v2.6-naturaldesc-20260707";
+} from "./dom.js?v=v2.7-sitsets-20260707";
 
 function normalizeLoraApplication(value) {
   const raw = String(value || "model_clip").toLowerCase();
