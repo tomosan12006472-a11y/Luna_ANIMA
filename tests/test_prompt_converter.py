@@ -79,6 +79,38 @@ class PromptConverterTests(unittest.TestCase):
         self.assertEqual(warnings[0]["code"], "character_match")
         self.assertEqual(warnings[0]["characters"], ["Scathach"])
 
+    def test_generate_situation_lines_allows_100_lines(self) -> None:
+        content = "\n".join(f"{index}. scene {index}" for index in range(1, 101))
+        captured: dict[str, object] = {}
+
+        def fake_json_request(method, url, payload, config, timeout):
+            captured["payload"] = payload
+            return {"choices": [{"message": {"content": content}}]}
+
+        with mock.patch.object(
+            prompt_converter,
+            "_ensure_ready",
+            return_value={"reachable": True, "models": ["qwen"]},
+        ), mock.patch.object(prompt_converter, "_json_request", side_effect=fake_json_request):
+            result = prompt_converter.generate_situation_lines(
+                {
+                    "enabled": True,
+                    "base_url": "http://127.0.0.1:8088/v1",
+                    "model": "qwen",
+                },
+                theme="夏祭り",
+                count=100,
+                rating="safe",
+                notes="",
+            )
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(len(result["lines"]), 100)
+        payload = captured["payload"]
+        self.assertIsInstance(payload, dict)
+        self.assertIn("100行", payload["messages"][1]["content"])
+        self.assertEqual(payload["max_tokens"], 4800)
+
 
 if __name__ == "__main__":
     unittest.main()

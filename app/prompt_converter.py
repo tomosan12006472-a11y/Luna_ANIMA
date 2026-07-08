@@ -441,7 +441,7 @@ def _parse_situation_lines(text: Any, count: int) -> list[str]:
 def generate_situation_lines(settings: Any, *, theme: str, count: int, rating: str, notes: str) -> dict[str, Any]:
     config = sanitize_prompt_converter_settings(settings)
     next_theme = str(theme or "").strip()
-    next_count = _clamp_int(count, 8, 1, 20)
+    next_count = _clamp_int(count, 8, 1, 100)
     next_rating = str(rating or "safe").strip() or "safe"
     next_notes = str(notes or "").strip()
     if not config["enabled"]:

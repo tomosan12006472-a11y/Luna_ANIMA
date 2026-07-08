@@ -58,7 +58,7 @@ from .situation_sets_store import (
 
 class SituationPromptRequest(BaseModel):
     theme: str = Field("", max_length=200)
-    count: int = Field(8, ge=1, le=20)
+    count: int = Field(8, ge=1, le=100)
     rating: str = "safe"
     notes: str = Field("", max_length=1000)
 
