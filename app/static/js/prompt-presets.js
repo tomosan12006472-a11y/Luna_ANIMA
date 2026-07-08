@@ -3,7 +3,7 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.7-naturaldesc-20260707";
+} from "./dom.js?v=v2.8-reusechars-20260707";
 
 const QUALITY_PROMPTS = Object.freeze({
   standard: "masterpiece, best quality, score_7",

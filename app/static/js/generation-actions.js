@@ -3,7 +3,7 @@ import {
   checked,
   setChecked,
   text,
-} from "./dom.js?v=v2.7-naturaldesc-20260707";
+} from "./dom.js?v=v2.8-reusechars-20260707";
 
 export function createGenerationActionsFeature({
   api,

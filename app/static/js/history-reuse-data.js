@@ -2,7 +2,7 @@ import {
   intFrom,
   numberFrom,
   setChecked,
-} from "./dom.js?v=v2.7-naturaldesc-20260707";
+} from "./dom.js?v=v2.8-reusechars-20260707";
 
 export function createHistoryReuseDataFeature({
   state,
@@ -17,6 +17,60 @@ export function createHistoryReuseDataFeature({
   historyText,
   updateSummaries = () => {},
 } = {}) {
+  function normalizeNaturalDescription(text) {
+    return String(text || "").replace(/\s+/g, " ").trim();
+  }
+
+  function isGeneratedNaturalDescription(text) {
+    const value = normalizeNaturalDescription(text);
+    if (!value) return false;
+    if (/^An anime illustration of .+ in a clean, expressive composition\.$/.test(value)) return true;
+    if (!value.startsWith("An anime illustration with multiple characters")) return false;
+    return (
+      value.includes(" is clearly separated by position and silhouette.")
+      || /\b(?:the )?(?:left|right|main) girl is /i.test(value)
+      || /\bgirl \d+ is /i.test(value)
+    );
+  }
+
+  function slotNames(slots = {}) {
+    return Object.values(slots)
+      .flatMap((item) => [
+        item?.displayName,
+        item?.originalDisplayName,
+        item?.id,
+      ])
+      .map((item) => normalizeNaturalDescription(item).toLowerCase())
+      .filter(Boolean);
+  }
+
+  function sentenceMentionsSlot(sentence, names) {
+    const lower = sentence.toLowerCase();
+    return names.some((name) => lower.includes(name));
+  }
+
+  function isGeneratedOriginalIdentitySentence(sentence, names) {
+    const value = normalizeNaturalDescription(sentence);
+    if (!value || !sentenceMentionsSlot(value, names)) return false;
+    return (
+      /\boriginal anime-style character\b/i.test(value)
+      || /\boriginal character\b/i.test(value)
+      || /\bis the (?:left|right|main|original) character\b/i.test(value)
+    );
+  }
+
+  function stripGeneratedCharacterDescription(text, slots = {}) {
+    const value = normalizeNaturalDescription(text);
+    if (!value || isGeneratedNaturalDescription(value)) return "";
+    const names = slotNames(slots);
+    if (!names.length) return value;
+    const sentences = value.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [value];
+    const kept = sentences
+      .map((sentence) => sentence.trim())
+      .filter((sentence) => sentence && !isGeneratedOriginalIdentitySentence(sentence, names));
+    return kept.join(" ");
+  }
+
   function historyReuseData(item = {}) {
     const slots = { character1: null, character2: null, character3: null, original: null };
     for (const char of item.characters || []) {
@@ -50,7 +104,7 @@ export function createHistoryReuseDataFeature({
       negative_prompt_mode: "custom",
       negative_preset: item.negative_preset || "anima_recommended",
       prompt_ban: item.prompt_ban || "",
-      natural_description: item.natural_description || "",
+      natural_description: stripGeneratedCharacterDescription(item.natural_description, slots),
       natural_description_enabled: item.natural_description_enabled !== false,
       model: item.model || state.defaults.model || "",
       width: numberFrom(item.width, 1024),
@@ -95,13 +149,14 @@ export function createHistoryReuseDataFeature({
     const req = request && typeof request === "object" ? request : {};
     const defaultPositive = state.appSettings.default_positive_prompt ?? state.defaults.positive_prompt ?? "";
     const defaultNegative = state.appSettings.default_negative_prompt ?? state.defaults.negative_prompt ?? "";
+    const slots = {
+      character1: characters.slotItemFromRequest("character1", req.character1 ?? "None"),
+      character2: characters.slotItemFromRequest("character2", req.character2 ?? "None"),
+      character3: characters.slotItemFromRequest("character3", req.character3 ?? "None"),
+      original: characters.slotItemFromRequest("original", req.original_character ?? "None"),
+    };
     return {
-      slots: {
-        character1: characters.slotItemFromRequest("character1", req.character1 ?? "None"),
-        character2: characters.slotItemFromRequest("character2", req.character2 ?? "None"),
-        character3: characters.slotItemFromRequest("character3", req.character3 ?? "None"),
-        original: characters.slotItemFromRequest("original", req.original_character ?? "None"),
-      },
+      slots,
       rating: req.rating || state.appSettings.rating || "safe",
       rating_prompt_overrides: promptPresets.ratingPromptOverrides(req),
       quality_preset: req.quality_preset || state.appSettings.quality_preset || "standard",
@@ -119,7 +174,7 @@ export function createHistoryReuseDataFeature({
       negative_prompt_mode: req.negative_prompt_mode || state.appSettings.negative_prompt_mode || "append",
       negative_preset: req.negative_preset || state.appSettings.negative_preset || "anima_recommended",
       prompt_ban: req.prompt_ban ?? "",
-      natural_description: req.natural_description ?? state.appSettings.natural_description ?? "",
+      natural_description: stripGeneratedCharacterDescription(req.natural_description ?? state.appSettings.natural_description ?? "", slots),
       natural_description_enabled: req.natural_description_enabled !== false,
       model: req.model || state.appSettings.model || state.defaults.model || "",
       width: numberFrom(req.width, numberFrom(state.appSettings.width ?? state.defaults.width, 1024)),
