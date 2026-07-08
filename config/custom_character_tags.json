@@ -178031,5 +178031,1193 @@
       "zzz"
     ],
     "notes": "Manually added to improve Luna ANIMA character selection coverage; generation quality is unverified."
+  },
+  {
+    "display_name": "ゴールドシップ（Run! Ruin! Launcher!）（ウマ娘）",
+    "prompt_tag": "gold ship (run! ruin! launcher!) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:gold_ship_(run!_ruin!_launcher!)_(umamusume)",
+    "post_count": 629,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "メジロマックイーン（Fair Lady Of The Waves）（ウマ娘）",
+    "prompt_tag": "mejiro mcqueen (fair lady of the waves) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mejiro_mcqueen_(fair_lady_of_the_waves)_(umamusume)",
+    "post_count": 431,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "タイトルホルダー（ウマ娘）",
+    "prompt_tag": "titleholder (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:titleholder_(umamusume)",
+    "post_count": 123,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ジェンティルドンナ（La Dama Perfetta）（ウマ娘）",
+    "prompt_tag": "gentildonna (la dama perfetta) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:gentildonna_(la_dama_perfetta)_(umamusume)",
+    "post_count": 116,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ナカヤマフェスタ（私服）（ウマ娘）",
+    "prompt_tag": "nakayama festa (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:nakayama_festa_(casual)_(umamusume)",
+    "post_count": 108,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "シリウスシンボリ（私服）（ウマ娘）",
+    "prompt_tag": "sirius symboli (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sirius_symboli_(casual)_(umamusume)",
+    "post_count": 107,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ドリームジャーニー（私服）（ウマ娘）",
+    "prompt_tag": "dream journey (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:dream_journey_(casual)_(umamusume)",
+    "post_count": 106,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サムソンビッグ（ウマ娘）",
+    "prompt_tag": "samson big (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:samson_big_(umamusume)",
+    "post_count": 101,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ディクタストライカ（勝負服）（ウマ娘）",
+    "prompt_tag": "dicta striker (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:dicta_striker_(racing)_(umamusume)",
+    "post_count": 101,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "オベイユアマスター（勝負服）（ウマ娘）",
+    "prompt_tag": "obey your master (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:obey_your_master_(racing)_(umamusume)",
+    "post_count": 98,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "トーセンジョーダン（Aurore Vacances）（ウマ娘）",
+    "prompt_tag": "tosen jordan (aurore vacances) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tosen_jordan_(aurore_vacances)_(umamusume)",
+    "post_count": 97,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "テイエムオペラオー（New Year Same Radiance!）（ウマ娘）",
+    "prompt_tag": "t.m. opera o (new year same radiance!) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:t.m._opera_o_(new_year_same_radiance!)_(umamusume)",
+    "post_count": 97,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "クロノジェネシス（私服）（ウマ娘）",
+    "prompt_tag": "chrono genesis (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:chrono_genesis_(casual)_(umamusume)",
+    "post_count": 97,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "オグリキャップ（Gray Monster）（ウマ娘）",
+    "prompt_tag": "oguri cap (gray monster) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:oguri_cap_(gray_monster)_(umamusume)",
+    "post_count": 96,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "カツラギエース（私服）（ウマ娘）",
+    "prompt_tag": "katsuragi ace (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:katsuragi_ace_(casual)_(umamusume)",
+    "post_count": 96,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ミニザレディ（ウマ娘）",
+    "prompt_tag": "mini the lady (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mini_the_lady_(umamusume)",
+    "post_count": 95,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ゴールドシップ（私服）（ウマ娘）",
+    "prompt_tag": "gold ship (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:gold_ship_(casual)_(umamusume)",
+    "post_count": 95,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ラッキーライラック（勝負服）（ウマ娘）",
+    "prompt_tag": "lucky lilac (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:lucky_lilac_(racing)_(umamusume)",
+    "post_count": 95,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "タイキシャトル（Bubblegum Memories）（ウマ娘）",
+    "prompt_tag": "taiki shuttle (bubblegum memories) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:taiki_shuttle_(bubblegum_memories)_(umamusume)",
+    "post_count": 94,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エイシンフラッシュ（Precise Chocolatier）（ウマ娘）",
+    "prompt_tag": "eishin flash (precise chocolatier) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:eishin_flash_(precise_chocolatier)_(umamusume)",
+    "post_count": 94,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "グラスワンダー（Saintly Jade Cleric）（ウマ娘）",
+    "prompt_tag": "grass wonder (saintly jade cleric) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:grass_wonder_(saintly_jade_cleric)_(umamusume)",
+    "post_count": 94,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "キタサンブラック（Jubilant Star Auspicious Crane）（ウマ娘）",
+    "prompt_tag": "kitasan black (jubilant star auspicious crane) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:kitasan_black_(jubilant_star_auspicious_crane)_(umamusume)",
+    "post_count": 93,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "コパノリッキー（私服）（ウマ娘）",
+    "prompt_tag": "copano rickey (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:copano_rickey_(casual)_(umamusume)",
+    "post_count": 93,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "メジロブライト（Starry Snow Lolita）（ウマ娘）",
+    "prompt_tag": "mejiro bright (starry snow lolita) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mejiro_bright_(starry_snow_lolita)_(umamusume)",
+    "post_count": 93,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "トーセンジョーダン（私服）（ウマ娘）",
+    "prompt_tag": "tosen jordan (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tosen_jordan_(casual)_(umamusume)",
+    "post_count": 93,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "キタサンブラック（幼少期）（ウマ娘）",
+    "prompt_tag": "kitasan black (young) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:kitasan_black_(young)_(umamusume)",
+    "post_count": 91,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ディープインパクト（ウマ娘）",
+    "prompt_tag": "deep impact (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:deep_impact_(umamusume)",
+    "post_count": 90,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ルディレモーノ（ウマ娘）",
+    "prompt_tag": "rudy lemono (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:rudy_lemono_(umamusume)",
+    "post_count": 89,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マンボ（ウマ娘）",
+    "prompt_tag": "mambo (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mambo_(umamusume)",
+    "post_count": 89,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "オグリキャップ（私服）（ウマ娘）",
+    "prompt_tag": "oguri cap (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:oguri_cap_(casual)_(umamusume)",
+    "post_count": 89,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "シンボリルドルフ（Archer By Moonlight）（ウマ娘）",
+    "prompt_tag": "symboli rudolf (archer by moonlight) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:symboli_rudolf_(archer_by_moonlight)_(umamusume)",
+    "post_count": 89,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ホッコータルマエ（Pastel Marine Locadol）（ウマ娘）",
+    "prompt_tag": "hokko tarumae (pastel marine locadol) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:hokko_tarumae_(pastel_marine_locadol)_(umamusume)",
+    "post_count": 87,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "カツラギエース（Pen Name: Ink Dragon）（ウマ娘）",
+    "prompt_tag": "katsuragi ace (pen name: ink dragon) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:katsuragi_ace_(pen_name:_ink_dragon)_(umamusume)",
+    "post_count": 87,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ステイゴールド（私服）（ウマ娘）",
+    "prompt_tag": "stay gold (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:stay_gold_(casual)_(umamusume)",
+    "post_count": 87,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ペリースチーム（ウマ娘）",
+    "prompt_tag": "perry steam (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:perry_steam_(umamusume)",
+    "post_count": 86,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ブエナビスタ（私服）（ウマ娘）",
+    "prompt_tag": "buena vista (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:buena_vista_(casual)_(umamusume)",
+    "post_count": 85,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "カジノドライヴ（ウマ娘）",
+    "prompt_tag": "casino drive (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:casino_drive_(umamusume)",
+    "post_count": 85,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "スペシャルウィーク（私服）（ウマ娘）",
+    "prompt_tag": "special week (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:special_week_(casual)_(umamusume)",
+    "post_count": 84,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "グラスワンダー（私服）（ウマ娘）",
+    "prompt_tag": "grass wonder (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:grass_wonder_(casual)_(umamusume)",
+    "post_count": 84,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マチカネフクキタル（私服）（ウマ娘）",
+    "prompt_tag": "matikanefukukitaru (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:matikanefukukitaru_(casual)_(umamusume)",
+    "post_count": 83,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Kiseki（Umamusume）（Miracle Author）（ウマ娘）",
+    "prompt_tag": "kiseki (miracle author) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:kiseki_(miracle_author)_(umamusume)",
+    "post_count": 83,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラチトセオー（ウマ娘）",
+    "prompt_tag": "sakura chitose o (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_chitose_o_(umamusume)",
+    "post_count": 83,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エルコンドルパサー（Kukulkan Warrior）（ウマ娘）",
+    "prompt_tag": "el condor pasa (kukulkan warrior) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:el_condor_pasa_(kukulkan_warrior)_(umamusume)",
+    "post_count": 83,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ホッコータルマエ（私服）（ウマ娘）",
+    "prompt_tag": "hokko tarumae (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:hokko_tarumae_(casual)_(umamusume)",
+    "post_count": 82,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラローレル（Oni Laurel）（ウマ娘）",
+    "prompt_tag": "sakura laurel (oni laurel) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_laurel_(oni_laurel)_(umamusume)",
+    "post_count": 82,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マンハッタンカフェ（Tobasuze Hot Summer!）（ウマ娘）",
+    "prompt_tag": "manhattan cafe (tobasuze hot summer!) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:manhattan_cafe_(tobasuze_hot_summer!)_(umamusume)",
+    "post_count": 81,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ツインターボ（私服）（ウマ娘）",
+    "prompt_tag": "twin turbo (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:twin_turbo_(casual)_(umamusume)",
+    "post_count": 81,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サトノクラウン（私服）（ウマ娘）",
+    "prompt_tag": "satono crown (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:satono_crown_(casual)_(umamusume)",
+    "post_count": 81,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エアグルーヴ（Quercus Civilis）（ウマ娘）",
+    "prompt_tag": "air groove (quercus civilis) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:air_groove_(quercus_civilis)_(umamusume)",
+    "post_count": 81,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マンハッタンカフェ（It's On The House）（ウマ娘）",
+    "prompt_tag": "manhattan cafe (it's on the house) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:manhattan_cafe_(it's_on_the_house)_(umamusume)",
+    "post_count": 81,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エアグルーヴ（私服）（ウマ娘）",
+    "prompt_tag": "air groove (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:air_groove_(casual)_(umamusume)",
+    "post_count": 80,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "アイネスフウジン（私服）（ウマ娘）",
+    "prompt_tag": "ines fujin (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:ines_fujin_(casual)_(umamusume)",
+    "post_count": 80,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "キングヘイロー（私服）（ウマ娘）",
+    "prompt_tag": "king halo (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:king_halo_(casual)_(umamusume)",
+    "post_count": 79,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "メジロラモーヌ（私服）（ウマ娘）",
+    "prompt_tag": "mejiro ramonu (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mejiro_ramonu_(casual)_(umamusume)",
+    "post_count": 79,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "タマモクロス（Fierce Thunder God）（ウマ娘）",
+    "prompt_tag": "tamamo cross (fierce thunder god) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tamamo_cross_(fierce_thunder_god)_(umamusume)",
+    "post_count": 79,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "アイネスフウジン（Melty Gift）（ウマ娘）",
+    "prompt_tag": "ines fujin (melty gift) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:ines_fujin_(melty_gift)_(umamusume)",
+    "post_count": 79,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "アグネスタキオン（Sigma Experiment）（ウマ娘）",
+    "prompt_tag": "agnes tachyon (sigma experiment) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:agnes_tachyon_(sigma_experiment)_(umamusume)",
+    "post_count": 79,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ブエナビスタ（旧デザイン）（ウマ娘）",
+    "prompt_tag": "buena vista (old design) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:buena_vista_(old_design)_(umamusume)",
+    "post_count": 78,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "イナリワン（Fields Of Gold）（ウマ娘）",
+    "prompt_tag": "inari one (fields of gold) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:inari_one_(fields_of_gold)_(umamusume)",
+    "post_count": 78,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ローズキングダム（勝負服）（ウマ娘）",
+    "prompt_tag": "rose kingdom (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:rose_kingdom_(racing)_(umamusume)",
+    "post_count": 78,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "スティルインラブ（私服）（ウマ娘）",
+    "prompt_tag": "still in love (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:still_in_love_(casual)_(umamusume)",
+    "post_count": 77,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Mecha Umamusume St-2（Umamusume）",
+    "prompt_tag": "mecha umamusume st-2 (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mecha_umamusume_st-2_(umamusume)",
+    "post_count": 77,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "スーパークリーク（Flowery Shadow Amongst The Gentle Rain）（ウマ娘）",
+    "prompt_tag": "super creek (flowery shadow amongst the gentle rain) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:super_creek_(flowery_shadow_amongst_the_gentle_rain)_(umamusume)",
+    "post_count": 76,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "タイトルホルダー（勝負服）（ウマ娘）",
+    "prompt_tag": "titleholder (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:titleholder_(racing)_(umamusume)",
+    "post_count": 76,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Umafied Trainer（Umamusume）",
+    "prompt_tag": "umafied trainer (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:umafied_trainer_(umamusume)",
+    "post_count": 75,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ライスシャワー（Day I Dreamed Of）（ウマ娘）",
+    "prompt_tag": "rice shower (day i dreamed of) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:rice_shower_(day_i_dreamed_of)_(umamusume)",
+    "post_count": 75,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ヴィルシーナ（私服）（ウマ娘）",
+    "prompt_tag": "verxina (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:verxina_(casual)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ヒシミラクル（私服）（ウマ娘）",
+    "prompt_tag": "hishi miracle (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:hishi_miracle_(casual)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ビワハヤヒデ（Rouge Caroler）（ウマ娘）",
+    "prompt_tag": "biwa hayahide (rouge caroler) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:biwa_hayahide_(rouge_caroler)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "アストンマーチャン（Everlasting Candy）（ウマ娘）",
+    "prompt_tag": "aston machan (everlasting candy) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:aston_machan_(everlasting_candy)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "トランセンド（私服）（ウマ娘）",
+    "prompt_tag": "transcend (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:transcend_(casual)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マーベラスサンデー（Kira Doki Waku Mabe）（ウマ娘）",
+    "prompt_tag": "marvelous sunday (kira doki waku mabe) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:marvelous_sunday_(kira_doki_waku_mabe)_(umamusume)",
+    "post_count": 74,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "シンコウウインディ（Wicked Punk）（ウマ娘）",
+    "prompt_tag": "shinko windy (wicked punk) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:shinko_windy_(wicked_punk)_(umamusume)",
+    "post_count": 73,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ライスシャワー（Boc'z）（ウマ娘）",
+    "prompt_tag": "rice shower (boc'z) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:rice_shower_(boc'z)_(umamusume)",
+    "post_count": 73,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サトノクラウン（Sunny Island Splendor）（ウマ娘）",
+    "prompt_tag": "satono crown (sunny island splendor) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:satono_crown_(sunny_island_splendor)_(umamusume)",
+    "post_count": 73,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ミホノブルボン（The Ghost Finds Halloween Magic）（ウマ娘）",
+    "prompt_tag": "mihono bourbon (the ghost finds halloween magic) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mihono_bourbon_(the_ghost_finds_halloween_magic)_(umamusume)",
+    "post_count": 71,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ハイセイコー（ウマ娘）",
+    "prompt_tag": "haiseiko (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:haiseiko_(umamusume)",
+    "post_count": 70,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ツルマルツヨシ（Dream Bold Stand Tall Tsuyoshi!）（ウマ娘）",
+    "prompt_tag": "tsurumaru tsuyoshi (dream bold stand tall tsuyoshi!) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tsurumaru_tsuyoshi_(dream_bold_stand_tall_tsuyoshi!)_(umamusume)",
+    "post_count": 70,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "キタサンブラック（私服）（ウマ娘）",
+    "prompt_tag": "kitasan black (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:kitasan_black_(casual)_(umamusume)",
+    "post_count": 70,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サトノダイヤモンド（幼少期）（ウマ娘）",
+    "prompt_tag": "satono diamond (young) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:satono_diamond_(young)_(umamusume)",
+    "post_count": 70,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ユキノビジン（Cute Sweet Flower Of Mutsu）（ウマ娘）",
+    "prompt_tag": "yukino bijin (cute sweet flower of mutsu) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:yukino_bijin_(cute_sweet_flower_of_mutsu)_(umamusume)",
+    "post_count": 70,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ワンダーアキュート（私服）（ウマ娘）",
+    "prompt_tag": "wonder acute (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:wonder_acute_(casual)_(umamusume)",
+    "post_count": 69,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エルコンドルパサー（私服）（ウマ娘）",
+    "prompt_tag": "el condor pasa (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:el_condor_pasa_(casual)_(umamusume)",
+    "post_count": 69,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Montjeu（Umamusume）",
+    "prompt_tag": "montjeu (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:montjeu_(umamusume)",
+    "post_count": 69,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ノーリーズン（Speedy Red Armor）（ウマ娘）",
+    "prompt_tag": "no reason (speedy red armor) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:no_reason_(speedy_red_armor)_(umamusume)",
+    "post_count": 69,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ビコーペガサス（Gale Pegasus Type Zero）（ウマ娘）",
+    "prompt_tag": "biko pegasus (gale pegasus type zero) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:biko_pegasus_(gale_pegasus_type_zero)_(umamusume)",
+    "post_count": 68,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Fusaichi Pandora（Umamusume）（Assorted Cuteness）（ウマ娘）",
+    "prompt_tag": "fusaichi pandora (assorted cuteness) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:fusaichi_pandora_(assorted_cuteness)_(umamusume)",
+    "post_count": 68,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マルゼンスキー（私服）（ウマ娘）",
+    "prompt_tag": "maruzensky (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:maruzensky_(casual)_(umamusume)",
+    "post_count": 66,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マヤノトップガン（Party Formation）（ウマ娘）",
+    "prompt_tag": "mayano top gun (party formation) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mayano_top_gun_(party_formation)_(umamusume)",
+    "post_count": 66,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "スペシャルウィーク（Ruler Of Japan）（ウマ娘）",
+    "prompt_tag": "special week (ruler of japan) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:special_week_(ruler_of_japan)_(umamusume)",
+    "post_count": 65,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ゴールドシチー（私服）（ウマ娘）",
+    "prompt_tag": "gold city (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:gold_city_(casual)_(umamusume)",
+    "post_count": 65,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ステイゴールド（Gold-triumph）（ウマ娘）",
+    "prompt_tag": "stay gold (gold-triumph) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:stay_gold_(gold-triumph)_(umamusume)",
+    "post_count": 65,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "マチカネフクキタル（Lucky Tidings）（ウマ娘）",
+    "prompt_tag": "matikanefukukitaru (lucky tidings) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:matikanefukukitaru_(lucky_tidings)_(umamusume)",
+    "post_count": 64,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ファインモーション（Titania）（ウマ娘）",
+    "prompt_tag": "fine motion (titania) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:fine_motion_(titania)_(umamusume)",
+    "post_count": 64,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ナリタブライアン（Hungry Wolves）（ウマ娘）",
+    "prompt_tag": "narita brian (hungry wolves) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:narita_brian_(hungry_wolves)_(umamusume)",
+    "post_count": 64,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Bubble Gum Fellow（Umamusume）（Popping!）（ウマ娘）",
+    "prompt_tag": "bubble gum fellow (popping!) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:bubble_gum_fellow_(popping!)_(umamusume)",
+    "post_count": 63,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "シンボリクリスエス（私服）（ウマ娘）",
+    "prompt_tag": "symboli kris s (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:symboli_kris_s_(casual)_(umamusume)",
+    "post_count": 63,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Sonon Elfie（Umamusume）",
+    "prompt_tag": "sonon elfie (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sonon_elfie_(umamusume)",
+    "post_count": 63,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ジェンティルドンナ（私服）（ウマ娘）",
+    "prompt_tag": "gentildonna (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:gentildonna_(casual)_(umamusume)",
+    "post_count": 63,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ゼンノロブロイ（私服）（ウマ娘）",
+    "prompt_tag": "zenno rob roy (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:zenno_rob_roy_(casual)_(umamusume)",
+    "post_count": 62,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "キングヘイロー（Evergreen Identity）（ウマ娘）",
+    "prompt_tag": "king halo (evergreen identity) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:king_halo_(evergreen_identity)_(umamusume)",
+    "post_count": 61,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "スマートファルコン（Twilight Triumph）（ウマ娘）",
+    "prompt_tag": "smart falcon (twilight triumph) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:smart_falcon_(twilight_triumph)_(umamusume)",
+    "post_count": 61,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラローレル（私服）（ウマ娘）",
+    "prompt_tag": "sakura laurel (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_laurel_(casual)_(umamusume)",
+    "post_count": 60,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Believe（Umamusume）（Purity）（ウマ娘）",
+    "prompt_tag": "believe (purity) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:believe_(purity)_(umamusume)",
+    "post_count": 60,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "タニノギムレット（私服）（ウマ娘）",
+    "prompt_tag": "tanino gimlet (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tanino_gimlet_(casual)_(umamusume)",
+    "post_count": 58,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ドリームジャーニー（Snow-white Dreamland）（ウマ娘）",
+    "prompt_tag": "dream journey (snow-white dreamland) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:dream_journey_(snow-white_dreamland)_(umamusume)",
+    "post_count": 58,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Logotype（Umamusume）",
+    "prompt_tag": "logotype (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:logotype_(umamusume)",
+    "post_count": 58,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ニシノフラワー（私服）（ウマ娘）",
+    "prompt_tag": "nishino flower (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:nishino_flower_(casual)_(umamusume)",
+    "post_count": 57,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "オルフェーヴル（私服）（ウマ娘）",
+    "prompt_tag": "orfevre (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:orfevre_(casual)_(umamusume)",
+    "post_count": 57,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラバクシンオー（Red-hot Leader）（ウマ娘）",
+    "prompt_tag": "sakura bakushin o (red-hot leader) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_bakushin_o_(red-hot_leader)_(umamusume)",
+    "post_count": 55,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ライスシャワー（Happiness Just Around The Bend）（ウマ娘）",
+    "prompt_tag": "rice shower (happiness just around the bend) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:rice_shower_(happiness_just_around_the_bend)_(umamusume)",
+    "post_count": 55,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ナリタタイシン（Difference Engineer）（ウマ娘）",
+    "prompt_tag": "narita taishin (difference engineer) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:narita_taishin_(difference_engineer)_(umamusume)",
+    "post_count": 54,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ウインバリアシオン（私服）（ウマ娘）",
+    "prompt_tag": "win variation (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:win_variation_(casual)_(umamusume)",
+    "post_count": 54,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ネオユニヴァース（私服）（ウマ娘）",
+    "prompt_tag": "neo universe (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:neo_universe_(casual)_(umamusume)",
+    "post_count": 54,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エアグルーヴ（Seaside Bloom）（ウマ娘）",
+    "prompt_tag": "air groove (seaside bloom) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:air_groove_(seaside_bloom)_(umamusume)",
+    "post_count": 54,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ナカヤマフェスタ（Trusting The Dice）（ウマ娘）",
+    "prompt_tag": "nakayama festa (trusting the dice) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:nakayama_festa_(trusting_the_dice)_(umamusume)",
+    "post_count": 53,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "バンブーメモリー（Ultra Marine）（ウマ娘）",
+    "prompt_tag": "bamboo memory (ultra marine) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:bamboo_memory_(ultra_marine)_(umamusume)",
+    "post_count": 53,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "トウカイテイオー（Dream Butterfly Of Purple Clouds）（ウマ娘）",
+    "prompt_tag": "tokai teio (dream butterfly of purple clouds) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:tokai_teio_(dream_butterfly_of_purple_clouds)_(umamusume)",
+    "post_count": 53,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Matikanetannhauser（Umamusume）（Boc'z）（ウマ娘）",
+    "prompt_tag": "matikanetannhauser (boc'z) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:matikanetannhauser_(boc'z)_(umamusume)",
+    "post_count": 53,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラバクシンオー（Swift Runner Of Spring Thunder）（ウマ娘）",
+    "prompt_tag": "sakura bakushin o (swift runner of spring thunder) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_bakushin_o_(swift_runner_of_spring_thunder)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Furioso（Umamusume）（Triumphant Return Of The Auspicious Star）（ウマ娘）",
+    "prompt_tag": "furioso (triumphant return of the auspicious star) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:furioso_(triumphant_return_of_the_auspicious_star)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ウイニングチケット（私服）（ウマ娘）",
+    "prompt_tag": "winning ticket (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:winning_ticket_(casual)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "シュヴァルグラン（Boc'z）（ウマ娘）",
+    "prompt_tag": "cheval grand (boc'z) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:cheval_grand_(boc'z)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ニシノフラワー（Sweet Juneberry）（ウマ娘）",
+    "prompt_tag": "nishino flower (sweet juneberry) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:nishino_flower_(sweet_juneberry)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Almond Eye（Umamusume）（私服）（ウマ娘）",
+    "prompt_tag": "almond eye (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:almond_eye_(casual)_(umamusume)",
+    "post_count": 52,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "エアシャカール（Belphegor's Prime）（ウマ娘）",
+    "prompt_tag": "air shakur (belphegor's prime) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:air_shakur_(belphegor's_prime)_(umamusume)",
+    "post_count": 51,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サウンズオブアース（Ritmo Della Terra）（ウマ娘）",
+    "prompt_tag": "sounds of earth (ritmo della terra) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sounds_of_earth_(ritmo_della_terra)_(umamusume)",
+    "post_count": 51,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Blast Onepiece（Umamusume）（勝負服）（ウマ娘）",
+    "prompt_tag": "blast onepiece (racing) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:blast_onepiece_(racing)_(umamusume)",
+    "post_count": 50,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Michelle My Baby（Umamusume）",
+    "prompt_tag": "michelle my baby (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:michelle_my_baby_(umamusume)",
+    "post_count": 50,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "サクラバクシンオー（私服）（ウマ娘）",
+    "prompt_tag": "sakura bakushin o (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:sakura_bakushin_o_(casual)_(umamusume)",
+    "post_count": 50,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "Victoire Pisa（Umamusume）（私服）（ウマ娘）",
+    "prompt_tag": "victoire pisa (casual) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:victoire_pisa_(casual)_(umamusume)",
+    "post_count": 50,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
+  },
+  {
+    "display_name": "ミスターシービー（Dazzling Kabuki Flower）（ウマ娘）",
+    "prompt_tag": "mr. c.b. (dazzling kabuki flower) (umamusume)",
+    "source": "danbooru_character",
+    "id": "danbooru:mr._c.b._(dazzling_kabuki_flower)_(umamusume)",
+    "post_count": 50,
+    "verified": false,
+    "notes": "Imported from Danbooru character tags for Umamusume enrichment; generation quality is unverified."
   }
 ]
