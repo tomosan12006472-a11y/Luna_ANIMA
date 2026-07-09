@@ -34,6 +34,7 @@ from .reference import (
     ReferenceModulesSettings,
 )
 from .settings import SettingsRequest
+from .situations import SituationPromptRequest, SituationSetRequest
 
 __all__ = [
     "DynamicPromptPreviewRequest",
@@ -65,4 +66,6 @@ __all__ = [
     "ReferenceModulesSettings",
     "RecipeRequest",
     "SettingsRequest",
+    "SituationPromptRequest",
+    "SituationSetRequest",
 ]
