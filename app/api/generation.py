@@ -67,6 +67,24 @@ def _attach_comfy_cache_reset(request_data: dict[str, Any], metadata: dict[str, 
         request_data["comfy_cache_reset"] = dict(metadata)
     return request_data
 
+
+def _generation_response_metadata(request_data: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "size": compute_hires_size(request_data),
+        "official_loras": official_lora_summary(request_data),
+        "official_lora_preset": request_data.get("official_lora_preset", "off"),
+        "loras": request_data.get("loras", []),
+        "reference_assist": request_data.get("reference_assist", {"enabled": False}),
+        "reference_modules": request_data.get("reference_modules", {}),
+        "image_to_image": request_data.get("image_to_image", {"enabled": False}),
+        "face_detailer": request_data.get("face_detailer", {"enabled": False}),
+        "hand_detailer": request_data.get("hand_detailer", {"enabled": False}),
+        "prompt_random_collect": request_data.get("prompt_random_collect", {"enabled": False}),
+        "anima_shift": request_data.get("model_sampling", {}),
+        "shift": request_data.get("shift"),
+    }
+
+
 @router.get("/api/models")
 def models(addr: str = COMFYUI_ADDR_DEFAULT, refresh: bool = False, anima_claude_session: str | None = Cookie(default=None)) -> dict[str, Any]:
     require_auth(anima_claude_session)
@@ -211,6 +229,7 @@ def generate(
             request_data = prepare_reference_request(request_data, addr, upload=True)
             request_data = prepare_reference_modules_request(request_data, addr, upload=True)
             request_data = prepare_i2i_request(request_data, addr, upload=True)
+            request_data_items[index] = request_data
             client_id = f"anima-claude-{uuid.uuid4()}"
             try:
                 payload, prompts = build_prompt_payload_with_prompts(request_data, client_id)
@@ -282,15 +301,7 @@ def generate(
                 "queued_count": len(items),
                 "items": items,
                 "errors": errors,
-                "size": compute_hires_size(generation_request_dict(data)),
-                "official_loras": official_lora_summary(generation_request_dict(data)),
-                "prompt_random_collect": request_data_items[0].get("prompt_random_collect", {"enabled": False}) if request_data_items else {"enabled": False},
-                "reference_assist": generation_request_dict(data).get("reference_assist", {"enabled": False}),
-                "reference_modules": generation_request_dict(data).get("reference_modules", {}),
-                "image_to_image": generation_request_dict(data).get("image_to_image", {"enabled": False}),
-                "hand_detailer": generation_request_dict(data).get("hand_detailer", {"enabled": False}),
-                "anima_shift": generation_request_dict(data).get("model_sampling", {}),
-                "shift": generation_request_dict(data).get("shift"),
+                **_generation_response_metadata(request_data_items[0] if request_data_items else generation_request_dict(data)),
                 "generation_metrics": [item.get("generation_metrics", {}) for item in items],
                 "comfy_cache_reset": comfy_cache_reset,
             },
@@ -363,14 +374,7 @@ def generate(
             "response_text": result.response_text,
             "payload_dump": str(dump_path),
             "history_item": history_item,
-            "size": compute_hires_size(request_data),
-            "official_loras": official_lora_summary(request_data),
-            "reference_assist": request_data.get("reference_assist", {"enabled": False}),
-            "image_to_image": request_data.get("image_to_image", {"enabled": False}),
-            "hand_detailer": request_data.get("hand_detailer", {"enabled": False}),
-            "prompt_random_collect": request_data.get("prompt_random_collect", {"enabled": False}),
-            "anima_shift": request_data.get("model_sampling", {}),
-            "shift": request_data.get("shift"),
+            **_generation_response_metadata(request_data),
             "generation_metrics": result.metrics or {},
             "comfy_cache_reset": comfy_cache_reset,
         },

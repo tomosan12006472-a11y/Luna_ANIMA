@@ -317,6 +317,65 @@ class GenerationSchemaTests(unittest.TestCase):
         self.assertEqual(captured_request_data["comfy_cache_reset"]["applied"], True)
         self.assertEqual(body["items"][0]["comfy_cache_reset"]["applied"], True)
 
+    def test_async_generate_response_uses_prepared_request_metadata(self) -> None:
+        client = TestClient(app)
+        client.post("/api/login", json={"pin": APP_PIN})
+
+        def fake_prepare_reference_modules(request_data, addr, upload):
+            request_data["reference_modules"] = {
+                "enabled": True,
+                "background": {
+                    "enabled": True,
+                    "available": False,
+                    "apply_to_payload": False,
+                    "unsupported_reason": "missing background nodes",
+                },
+            }
+            return request_data
+
+        def fake_prepare_i2i(request_data, addr, upload):
+            request_data["width"] = 640
+            request_data["height"] = 960
+            request_data["image_to_image"] = {
+                "enabled": True,
+                "apply_to_payload": True,
+                "prepared_width": 640,
+                "prepared_height": 960,
+            }
+            return request_data
+
+        request = {
+            "character1": "None",
+            "character2": "None",
+            "character3": "None",
+            "original_character": "None",
+            "wait": False,
+            "count": 1,
+            "reference_modules": {"enabled": False},
+            "dynamic_prompt": {"enabled": False},
+            "prompt_random_collect": {"enabled": False},
+            "image_to_image": {"enabled": False},
+        }
+        with (
+            mock.patch.object(generation_api.comfy_client, "run_generation", return_value=generation_api.comfy_client.ComfyResult(ok=True, prompt_id="prompt-1", metrics={"submit_seconds": 0.01})),
+            mock.patch.object(generation_api, "prepare_reference_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_reference_modules_request", side_effect=fake_prepare_reference_modules),
+            mock.patch.object(generation_api, "prepare_i2i_request", side_effect=fake_prepare_i2i),
+            mock.patch.object(generation_api, "build_prompt_payload_with_prompts", return_value=({"prompt": {}}, {"seed": 123, "positive": "p", "negative": "n", "characters": []})),
+            mock.patch.object(generation_api, "save_mobile_payload_data", return_value=Path("payload.json")),
+            mock.patch.object(generation_api, "create_pending_history_item", return_value={"id": "hist-1"}),
+            mock.patch.object(generation_api, "save_completed_generation_history"),
+        ):
+            response = client.post("/api/generate", json=request)
+
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(body["ok"])
+        self.assertEqual(body["size"]["final_width"], 640)
+        self.assertEqual(body["size"]["final_height"], 960)
+        self.assertEqual(body["image_to_image"]["prepared_width"], 640)
+        self.assertEqual(body["reference_modules"]["background"]["unsupported_reason"], "missing background nodes")
+
     def test_validate_official_loras_reports_missing_colorfix_when_enabled(self) -> None:
         data = GenerateRequest(official_loras={"colorfix": {"enabled": True, "strength": 0.55}})
         object_info = {
