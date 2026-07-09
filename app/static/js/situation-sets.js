@@ -4,7 +4,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.8-reusechars-20260707";
+} from "./dom.js?v=v2.10-batchmodule-20260710";
+import { situationLinesFromText } from "./situation-lines.js?v=v2.10-batchmodule-20260710";
 
 export function createSituationSetsFeature({
   api,
@@ -12,13 +13,6 @@ export function createSituationSetsFeature({
   UI = window.UI,
   errorMessage = (error) => error?.message || String(error),
 } = {}) {
-  function situationLinesFromText(rawText) {
-    return String(rawText || "")
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter((line) => line && !line.startsWith("#"));
-  }
-
   function situationSetAutoName(lines) {
     const firstLine = String(lines?.[0] || "").trim();
     const tags = firstLine.split(",").map((tag) => tag.trim()).filter(Boolean);
@@ -114,7 +108,8 @@ export function createSituationSetsFeature({
       }),
     });
     state.situationSets = Array.isArray(data.items) ? data.items : state.situationSets;
-    text("#batchStatus", `${lines.length}行のシチュ集を保存しました`);
+    const savedCount = Number(data.item?.line_count ?? lines.length);
+    text("#batchStatus", `${savedCount}行のシチュ集を保存しました`);
     UI.toast("シチュ集を保存しました");
     if (state.promptSheetMode === "situation_sets" && $("#promptSheet")?.classList.contains("is-open")) {
       renderSituationSets();

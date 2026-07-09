@@ -1,4 +1,4 @@
-import { $, displayValue, unique } from "./dom.js?v=v2.8-reusechars-20260707";
+import { $, displayValue, unique } from "./dom.js?v=v2.10-batchmodule-20260710";
 
 export function fillSelect(selector, options, selected) {
   const select = typeof selector === "string" ? $(selector) : selector;

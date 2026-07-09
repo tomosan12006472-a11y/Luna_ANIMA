@@ -13,7 +13,7 @@ APP_SCOPE = "anima"
 SITUATION_SETS_PATH = ROOT_DIR / "user_data" / "situation_sets_anima.json"
 _SITUATION_SETS_LOCK = RLock()
 MAX_NAME_LENGTH = 60
-MAX_LINES = 60
+MAX_LINES = 100
 MAX_LINE_LENGTH = 400
 
 
@@ -30,7 +30,7 @@ def _make_id() -> str:
     return f"sitset_{stamp}_{secrets.token_hex(3)}"
 
 
-def _sanitize_lines(lines: Any) -> list[str]:
+def _sanitize_lines(lines: Any, *, reject_excess: bool = False) -> list[str]:
     if isinstance(lines, str):
         candidates = lines.splitlines()
     elif isinstance(lines, list):
@@ -43,8 +43,10 @@ def _sanitize_lines(lines: Any) -> list[str]:
         if not text or text.startswith("#"):
             continue
         cleaned.append(text[:MAX_LINE_LENGTH])
-        if len(cleaned) >= MAX_LINES:
-            break
+    if len(cleaned) > MAX_LINES:
+        if reject_excess:
+            raise ValueError(f"Situation set lines must not exceed {MAX_LINES}")
+        return cleaned[:MAX_LINES]
     return cleaned
 
 
@@ -119,7 +121,7 @@ def list_situation_sets() -> dict[str, Any]:
 
 
 def add_situation_set(name: str, lines: list[str]) -> dict[str, Any]:
-    cleaned_lines = _sanitize_lines(lines)
+    cleaned_lines = _sanitize_lines(lines, reject_excess=True)
     if not cleaned_lines:
         raise ValueError("Situation set lines must not be empty")
     now = _now()
@@ -145,7 +147,7 @@ def update_situation_set(situation_set_id: str, *, name: str | None = None, line
         for index, item in enumerate(payload["items"]):
             if item.get("id") != situation_set_id:
                 continue
-            next_lines = item.get("lines") if lines is None else _sanitize_lines(lines)
+            next_lines = item.get("lines") if lines is None else _sanitize_lines(lines, reject_excess=True)
             if not next_lines:
                 raise ValueError("Situation set lines must not be empty")
             next_item = {

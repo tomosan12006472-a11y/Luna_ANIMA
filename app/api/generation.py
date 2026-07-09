@@ -18,6 +18,7 @@ from ..generation_helpers import (
     prepare_comfy_cache_reset_for_character_prompt,
     queue_rows,
 )
+from ..generation import service as generation_service
 from ..generation_prepare import (
     generation_request_dict,
     prepare_i2i_request,
@@ -83,6 +84,41 @@ def _generation_response_metadata(request_data: dict[str, Any]) -> dict[str, Any
         "anima_shift": request_data.get("model_sampling", {}),
         "shift": request_data.get("shift"),
     }
+
+
+def _create_generation_items(
+    data: GenerateRequest,
+    *,
+    wait: bool,
+    comfy_cache_reset: dict[str, Any],
+) -> tuple[list[generation_service.GenerationItem], JSONResponse | None]:
+    return generation_service.create_generation_items(
+        data,
+        wait=wait,
+        comfy_cache_reset=comfy_cache_reset,
+        request_factory=request_for_queue_item,
+        request_serializer=generation_request_dict,
+        cache_reset_attacher=_attach_comfy_cache_reset,
+        random_applier=apply_prompt_random_collect_or_error,
+    )
+
+
+def _prepare_generation_item(item: generation_service.GenerationItem, addr: str) -> generation_service.GenerationItem:
+    return generation_service.prepare_generation_item(
+        item,
+        addr,
+        prepare_reference=prepare_reference_request,
+        prepare_reference_modules=prepare_reference_modules_request,
+        prepare_i2i=prepare_i2i_request,
+    )
+
+
+def _build_generation_item(item: generation_service.GenerationItem) -> generation_service.GenerationItem:
+    return generation_service.build_generation_item(
+        item,
+        payload_builder=build_prompt_payload_with_prompts,
+        payload_saver=save_mobile_payload_data,
+    )
 
 
 @router.get("/api/models")
@@ -213,27 +249,20 @@ def generate(
     if not data.wait:
         items: list[dict[str, Any]] = []
         errors: list[dict[str, Any]] = []
-        item_requests = []
-        request_data_items: list[dict[str, Any]] = []
-        for index in range(data.count):
-            item_request = request_for_queue_item(data, index, wait=False)
-            request_data = generation_request_dict(item_request)
-            request_data = _attach_comfy_cache_reset(request_data, comfy_cache_reset)
-            request_data["queue_index"] = index
-            item_requests.append(item_request)
-            request_data_items.append(request_data)
-        random_error = apply_prompt_random_collect_or_error(request_data_items)
+        generation_items, random_error = _create_generation_items(
+            data,
+            wait=False,
+            comfy_cache_reset=comfy_cache_reset,
+        )
         if random_error:
             return random_error
-        for index, (item_request, request_data) in enumerate(zip(item_requests, request_data_items)):
-            request_data = prepare_reference_request(request_data, addr, upload=True)
-            request_data = prepare_reference_modules_request(request_data, addr, upload=True)
-            request_data = prepare_i2i_request(request_data, addr, upload=True)
-            request_data_items[index] = request_data
-            client_id = f"anima-claude-{uuid.uuid4()}"
+        for generation_item in generation_items:
+            generation_item = _prepare_generation_item(generation_item, addr)
+            index = generation_item.index
+            item_request = generation_item.request
+            request_data = generation_item.request_data
             try:
-                payload, prompts = build_prompt_payload_with_prompts(request_data, client_id)
-                dump_path = save_mobile_payload_data(payload, request_data, item_request.workflow_mode)
+                generation_item = _build_generation_item(generation_item)
             except Exception as exc:
                 errors.append(
                     {
@@ -244,7 +273,9 @@ def generate(
                     }
                 )
                 break
-            result = comfy_client.run_generation(addr, payload, wait=False)
+            prompts = generation_item.prompts
+            dump_path = generation_item.payload_path
+            result = comfy_client.run_generation(addr, generation_item.payload, wait=False)
             if result.ok:
                 pending_item = None
                 if result.prompt_id:
@@ -301,24 +332,22 @@ def generate(
                 "queued_count": len(items),
                 "items": items,
                 "errors": errors,
-                **_generation_response_metadata(request_data_items[0] if request_data_items else generation_request_dict(data)),
+                **_generation_response_metadata(generation_items[0].request_data if generation_items else generation_request_dict(data)),
                 "generation_metrics": [item.get("generation_metrics", {}) for item in items],
                 "comfy_cache_reset": comfy_cache_reset,
             },
         )
-    client_id = f"anima-claude-{uuid.uuid4()}"
-    request_data = generation_request_dict(data)
-    request_data = _attach_comfy_cache_reset(request_data, comfy_cache_reset)
-    request_data["queue_index"] = 0
-    random_error = apply_prompt_random_collect_or_error([request_data])
+    generation_items, random_error = _create_generation_items(
+        data,
+        wait=True,
+        comfy_cache_reset=comfy_cache_reset,
+    )
     if random_error:
         return random_error
-    request_data = prepare_reference_request(request_data, addr, upload=True)
-    request_data = prepare_reference_modules_request(request_data, addr, upload=True)
-    request_data = prepare_i2i_request(request_data, addr, upload=True)
+    generation_item = _prepare_generation_item(generation_items[0], addr)
+    request_data = generation_item.request_data
     try:
-        payload, prompts = build_prompt_payload_with_prompts(request_data, client_id)
-        dump_path = save_mobile_payload_data(payload, request_data, data.workflow_mode)
+        generation_item = _build_generation_item(generation_item)
     except Exception as exc:
         traceback.print_exc()
         return error_response(
@@ -329,7 +358,9 @@ def generate(
             traceback_short="".join(traceback.format_exception_only(type(exc), exc)).strip(),
             retryable=False,
         )
-    result = comfy_client.run_generation(addr, payload, wait=data.wait)
+    prompts = generation_item.prompts
+    dump_path = generation_item.payload_path
+    result = comfy_client.run_generation(addr, generation_item.payload, wait=data.wait)
     history_item = None
     if result.ok and data.wait:
         try:

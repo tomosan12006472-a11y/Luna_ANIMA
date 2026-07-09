@@ -376,6 +376,215 @@ class GenerationSchemaTests(unittest.TestCase):
         self.assertEqual(body["image_to_image"]["prepared_width"], 640)
         self.assertEqual(body["reference_modules"]["background"]["unsupported_reason"], "missing background nodes")
 
+    def test_payload_preview_preserves_reference_upload_policy(self) -> None:
+        client = TestClient(app)
+        client.post("/api/login", json={"pin": APP_PIN})
+        request = {
+            "character1": "None",
+            "character2": "None",
+            "character3": "None",
+            "original_character": "None",
+            "reference_modules": {"enabled": False},
+            "dynamic_prompt": {"enabled": False},
+            "prompt_random_collect": {"enabled": False},
+            "image_to_image": {"enabled": False},
+        }
+        with (
+            mock.patch.object(generation_api, "validate_queue_count", return_value=None),
+            mock.patch.object(generation_api, "validate_hires_fix", return_value=None),
+            mock.patch.object(generation_api, "validate_official_loras", return_value=None),
+            mock.patch.object(generation_api, "validate_image_to_image", return_value=None),
+            mock.patch.object(generation_api, "validate_reference_modules", return_value=None),
+            mock.patch.object(generation_api, "prepare_reference_request", side_effect=lambda request_data, addr, upload: request_data) as prepare_reference,
+            mock.patch.object(generation_api, "prepare_reference_modules_request", side_effect=lambda request_data, addr, upload: request_data) as prepare_modules,
+            mock.patch.object(generation_api, "prepare_i2i_request", side_effect=lambda request_data, addr, upload: request_data) as prepare_i2i,
+            mock.patch.object(generation_api, "build_prompt_payload_with_prompts", return_value=({"prompt": {}}, {"seed": 123})),
+            mock.patch.object(generation_api, "anima_shift_capability", return_value={"supported": True, "shift": 4.0}),
+        ):
+            response = client.post("/api/payload/preview", json=request)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(prepare_reference.call_args.kwargs["upload"])
+        self.assertFalse(prepare_modules.call_args.kwargs["upload"])
+        self.assertTrue(prepare_i2i.call_args.kwargs["upload"])
+
+    def test_sync_generate_uses_prepared_request_for_response_and_history(self) -> None:
+        client = TestClient(app)
+        client.post("/api/login", json={"pin": APP_PIN})
+        captured_history: dict[str, object] = {}
+
+        def fake_prepare_i2i(request_data, addr, upload):
+            request_data["width"] = 704
+            request_data["height"] = 960
+            request_data["image_to_image"] = {
+                "enabled": True,
+                "apply_to_payload": True,
+                "prepared_width": 704,
+                "prepared_height": 960,
+            }
+            return request_data
+
+        def fake_create_history_item(**kwargs):
+            captured_history.update(kwargs)
+            return {"id": "sync-history"}
+
+        request = {
+            "character1": "None",
+            "character2": "None",
+            "character3": "None",
+            "original_character": "None",
+            "wait": True,
+            "count": 1,
+            "reference_modules": {"enabled": False},
+            "dynamic_prompt": {"enabled": False},
+            "prompt_random_collect": {"enabled": False},
+            "image_to_image": {"enabled": False},
+        }
+        result = generation_api.comfy_client.ComfyResult(
+            ok=True,
+            prompt_id="sync-prompt",
+            image_url="/api/image/sync.png",
+            metrics={"total_seconds": 1.25},
+        )
+        with (
+            mock.patch.object(generation_api, "validate_queue_count", return_value=None),
+            mock.patch.object(generation_api, "validate_hires_fix", return_value=None),
+            mock.patch.object(generation_api, "validate_official_loras", return_value=None),
+            mock.patch.object(generation_api, "validate_image_to_image", return_value=None),
+            mock.patch.object(generation_api, "validate_reference_modules", return_value=None),
+            mock.patch.object(generation_api, "prepare_comfy_cache_reset_for_character_prompt", return_value=(None, {})),
+            mock.patch.object(generation_api, "prepare_reference_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_reference_modules_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_i2i_request", side_effect=fake_prepare_i2i),
+            mock.patch.object(generation_api, "build_prompt_payload_with_prompts", return_value=({"prompt": {}}, {"seed": 123, "positive": "p", "negative": "n", "characters": []})),
+            mock.patch.object(generation_api, "save_mobile_payload_data", return_value=Path("payload.json")),
+            mock.patch.object(generation_api.comfy_client, "run_generation", return_value=result) as run_generation,
+            mock.patch.object(generation_api, "create_history_item", side_effect=fake_create_history_item),
+        ):
+            response = client.post("/api/generate", json=request)
+
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["history_item"], {"id": "sync-history"})
+        self.assertEqual(body["size"]["final_width"], 704)
+        self.assertEqual(body["image_to_image"]["prepared_width"], 704)
+        self.assertEqual(captured_history["request_data"]["image_to_image"]["prepared_width"], 704)
+        self.assertTrue(run_generation.call_args.kwargs["wait"])
+
+    def test_async_generate_preserves_partial_build_failure_and_fixed_seed_offsets(self) -> None:
+        client = TestClient(app)
+        client.post("/api/login", json={"pin": APP_PIN})
+        built_seeds: list[int] = []
+
+        def fake_build(request_data, client_id):
+            built_seeds.append(request_data["seed"])
+            if request_data["queue_index"] == 1:
+                raise RuntimeError("second payload failed")
+            return {"prompt": {}}, {"seed": request_data["seed"], "positive": "p", "negative": "n", "characters": []}
+
+        request = {
+            "character1": "None",
+            "character2": "None",
+            "character3": "None",
+            "original_character": "None",
+            "wait": False,
+            "count": 3,
+            "seed_mode": "fixed",
+            "seed": 100,
+            "reference_modules": {"enabled": False},
+            "dynamic_prompt": {"enabled": False},
+            "prompt_random_collect": {"enabled": False},
+            "image_to_image": {"enabled": False},
+        }
+        with (
+            mock.patch.object(generation_api, "validate_queue_count", return_value=None),
+            mock.patch.object(generation_api, "validate_hires_fix", return_value=None),
+            mock.patch.object(generation_api, "validate_official_loras", return_value=None),
+            mock.patch.object(generation_api, "validate_image_to_image", return_value=None),
+            mock.patch.object(generation_api, "validate_reference_modules", return_value=None),
+            mock.patch.object(generation_api, "prepare_comfy_cache_reset_for_character_prompt", return_value=(None, {})),
+            mock.patch.object(generation_api, "prepare_reference_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_reference_modules_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_i2i_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "build_prompt_payload_with_prompts", side_effect=fake_build),
+            mock.patch.object(generation_api, "save_mobile_payload_data", return_value=Path("payload.json")),
+            mock.patch.object(
+                generation_api.comfy_client,
+                "run_generation",
+                return_value=generation_api.comfy_client.ComfyResult(ok=True, prompt_id="prompt-1"),
+            ) as run_generation,
+            mock.patch.object(generation_api, "create_pending_history_item", return_value={"id": "hist-1"}),
+            mock.patch.object(generation_api, "save_completed_generation_history"),
+        ):
+            response = client.post("/api/generate", json=request)
+
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(body["status"], "partial")
+        self.assertEqual(body["queued_count"], 1)
+        self.assertEqual(body["errors"][0]["index"], 1)
+        self.assertEqual(body["errors"][0]["stage"], "build_payload")
+        self.assertEqual(built_seeds, [100, 101])
+        self.assertEqual(run_generation.call_count, 1)
+
+    def test_async_generate_applies_prompt_random_before_item_preparation(self) -> None:
+        client = TestClient(app)
+        client.post("/api/login", json={"pin": APP_PIN})
+        events: list[str] = []
+
+        def fake_random(request_data_items):
+            events.append("random")
+            for request_data in request_data_items:
+                request_data["random_ready"] = True
+            return None
+
+        def fake_prepare_reference(request_data, addr, upload):
+            self.assertTrue(request_data["random_ready"])
+            events.append(f"reference-{request_data['queue_index']}")
+            return request_data
+
+        request = {
+            "character1": "None",
+            "character2": "None",
+            "character3": "None",
+            "original_character": "None",
+            "wait": False,
+            "count": 2,
+            "reference_modules": {"enabled": False},
+            "dynamic_prompt": {"enabled": False},
+            "prompt_random_collect": {"enabled": False},
+            "image_to_image": {"enabled": False},
+        }
+        with (
+            mock.patch.object(generation_api, "validate_queue_count", return_value=None),
+            mock.patch.object(generation_api, "validate_hires_fix", return_value=None),
+            mock.patch.object(generation_api, "validate_official_loras", return_value=None),
+            mock.patch.object(generation_api, "validate_image_to_image", return_value=None),
+            mock.patch.object(generation_api, "validate_reference_modules", return_value=None),
+            mock.patch.object(generation_api, "prepare_comfy_cache_reset_for_character_prompt", return_value=(None, {})),
+            mock.patch.object(generation_api, "apply_prompt_random_collect_or_error", side_effect=fake_random),
+            mock.patch.object(generation_api, "prepare_reference_request", side_effect=fake_prepare_reference),
+            mock.patch.object(generation_api, "prepare_reference_modules_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "prepare_i2i_request", side_effect=lambda request_data, addr, upload: request_data),
+            mock.patch.object(generation_api, "build_prompt_payload_with_prompts", side_effect=lambda request_data, client_id: ({"prompt": {}}, {"seed": request_data["seed"], "characters": []})),
+            mock.patch.object(generation_api, "save_mobile_payload_data", return_value=Path("payload.json")),
+            mock.patch.object(
+                generation_api.comfy_client,
+                "run_generation",
+                side_effect=[
+                    generation_api.comfy_client.ComfyResult(ok=True, prompt_id="prompt-1"),
+                    generation_api.comfy_client.ComfyResult(ok=True, prompt_id="prompt-2"),
+                ],
+            ),
+            mock.patch.object(generation_api, "create_pending_history_item", side_effect=[{"id": "hist-1"}, {"id": "hist-2"}]),
+            mock.patch.object(generation_api, "save_completed_generation_history"),
+        ):
+            response = client.post("/api/generate", json=request)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(events, ["random", "reference-0", "reference-1"])
+        self.assertEqual(response.json()["queued_count"], 2)
+
     def test_validate_official_loras_reports_missing_colorfix_when_enabled(self) -> None:
         data = GenerateRequest(official_loras={"colorfix": {"enabled": True, "strength": 0.55}})
         object_info = {

@@ -1,4 +1,4 @@
-import { $, setValue, text, value } from "./dom.js?v=v2.8-reusechars-20260707";
+import { $, setValue, text, value } from "./dom.js?v=v2.10-batchmodule-20260710";
 
 export function createPromptDictionaryFeature({
   api,

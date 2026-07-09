@@ -1,4 +1,4 @@
-import { $, numberValue, value } from "./dom.js?v=v2.8-reusechars-20260707";
+import { $, numberValue, value } from "./dom.js?v=v2.10-batchmodule-20260710";
 
 export function createDynamicPromptFeature({
   api,
