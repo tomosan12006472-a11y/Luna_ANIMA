@@ -13,7 +13,7 @@ class SituationPromptRequest(BaseModel):
 class SituationSetRequest(BaseModel):
     name: str | None = Field(default=None, max_length=120)
     lines: list[str] | None = None
-    text: str | None = Field(default=None, max_length=30000)
+    text: str | None = Field(default=None, max_length=40200)
 
     def requested_lines(self) -> list[str] | None:
         if self.lines is not None:

@@ -3,10 +3,12 @@ from __future__ import annotations
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from fastapi.testclient import TestClient
 
 from app import situation_sets_store
+from app.api import situations as situations_api
 from app.config import APP_PIN
 from app.main import app
 
@@ -28,9 +30,11 @@ class SituationsApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_routes_require_authentication(self) -> None:
-        response = self.client.get("/api/situation-sets")
+        list_response = self.client.get("/api/situation-sets")
+        prompt_response = self.client.post("/api/prompts/situations", json={"theme": "rain"})
 
-        self.assertEqual(response.status_code, 401)
+        self.assertEqual(list_response.status_code, 401)
+        self.assertEqual(prompt_response.status_code, 401)
 
     def test_post_and_list_preserve_100_lines(self) -> None:
         self.login()
@@ -57,6 +61,46 @@ class SituationsApiTests(unittest.TestCase):
         self.assertEqual(response.json()["stage"], "situation_set_add")
         self.assertIn("must not exceed 100", response.json()["message"])
         self.assertEqual(situation_sets_store.list_situation_sets()["items"], [])
+
+    def test_text_body_accepts_100_max_length_crlf_lines(self) -> None:
+        self.login()
+        text = "\r\n".join(["x" * 400 for _ in range(100)])
+
+        response = self.client.post("/api/situation-sets", json={"name": "Maximum", "text": text})
+
+        self.assertEqual(len(text), 40198)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["item"]["line_count"], 100)
+        self.assertTrue(all(len(line) == 400 for line in response.json()["item"]["lines"]))
+
+    def test_prompt_situations_route_preserves_success_and_failure_status(self) -> None:
+        self.login()
+        with mock.patch.object(
+            situations_api,
+            "generate_situation_lines",
+            return_value={"ok": True, "lines": ["city, rain"], "provider": "llama.cpp", "model": "qwen"},
+        ) as generate:
+            success = self.client.post(
+                "/api/prompts/situations",
+                json={"theme": "rain", "count": 12, "rating": "safe", "notes": "night"},
+            )
+
+        self.assertEqual(success.status_code, 200)
+        self.assertEqual(success.json()["lines"], ["city, rain"])
+        self.assertEqual(generate.call_args.kwargs["theme"], "rain")
+        self.assertEqual(generate.call_args.kwargs["count"], 12)
+        self.assertEqual(generate.call_args.kwargs["rating"], "safe")
+        self.assertEqual(generate.call_args.kwargs["notes"], "night")
+
+        with mock.patch.object(
+            situations_api,
+            "generate_situation_lines",
+            return_value={"ok": False, "status": 503, "message": "provider unavailable"},
+        ):
+            failure = self.client.post("/api/prompts/situations", json={"theme": "rain"})
+
+        self.assertEqual(failure.status_code, 503)
+        self.assertEqual(failure.json()["message"], "provider unavailable")
 
     def test_update_used_and_delete_contracts(self) -> None:
         self.login()
