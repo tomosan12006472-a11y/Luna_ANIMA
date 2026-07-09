@@ -1,4 +1,4 @@
-import { $, escapePathSegment, text } from "./dom.js?v=v2.8-reusechars-20260707";
+import { $, escapePathSegment, text } from "./dom.js?v=v2.9-sitsets100-20260710";
 
 export function createRecipesFeature({
   api,

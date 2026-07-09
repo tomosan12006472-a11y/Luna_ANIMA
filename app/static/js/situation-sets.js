@@ -4,7 +4,7 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.8-reusechars-20260707";
+} from "./dom.js?v=v2.9-sitsets100-20260710";
 
 export function createSituationSetsFeature({
   api,
@@ -114,7 +114,8 @@ export function createSituationSetsFeature({
       }),
     });
     state.situationSets = Array.isArray(data.items) ? data.items : state.situationSets;
-    text("#batchStatus", `${lines.length}行のシチュ集を保存しました`);
+    const savedCount = Number(data.item?.line_count ?? lines.length);
+    text("#batchStatus", `${savedCount}行のシチュ集を保存しました`);
     UI.toast("シチュ集を保存しました");
     if (state.promptSheetMode === "situation_sets" && $("#promptSheet")?.classList.contains("is-open")) {
       renderSituationSets();

@@ -122,6 +122,7 @@ const factoryContracts = [
   ["app/static/js/recipes.js", ["createRecipesFeature"]],
   ["app/static/js/reference.js", ["createReferenceFeature"]],
   ["app/static/js/settings.js", ["createSettingsFeature"]],
+  ["app/static/js/situation-sets.js", ["createSituationSetsFeature"]],
   ["app/static/js/tuning-controls.js", ["createTuningControlsFeature"]],
 ];
 
@@ -268,6 +269,8 @@ const apiPathContracts = [
   ["app/static/js/prompt-dictionary.js", "/api/prompt-dictionary/search"],
   ["app/static/js/prompt-converter.js", "/api/prompt-converter/status"],
   ["app/static/js/prompt-converter.js", "/api/prompt-converter/convert"],
+  ["app/static/js/main.js", "/api/prompts/situations"],
+  ["app/static/js/situation-sets.js", "/api/situation-sets"],
   ["app/static/js/prompt-random.js", "/api/prompt-random-collect/status"],
   ["app/static/js/positive-prompts.js", "/api/prompts/positive-favorites"],
   ["app/static/js/positive-prompts.js", "/api/prompts/positive-templates"],
@@ -283,6 +286,11 @@ const apiPathContracts = [
 for (const [file, apiPath] of apiPathContracts) {
   requireIncludes(file, apiPath, `API path ${apiPath}`);
 }
+requireIncludes(
+  "app/static/js/situation-sets.js",
+  "data.item?.line_count",
+  "saved situation count from backend response",
+);
 
 const generationRatingValues = ["safe", "sensitive", "nsfw", "explicit"];
 requireList(

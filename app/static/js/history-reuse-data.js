@@ -2,7 +2,7 @@ import {
   intFrom,
   numberFrom,
   setChecked,
-} from "./dom.js?v=v2.8-reusechars-20260707";
+} from "./dom.js?v=v2.9-sitsets100-20260710";
 
 export function createHistoryReuseDataFeature({
   state,

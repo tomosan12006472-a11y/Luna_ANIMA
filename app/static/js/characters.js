@@ -5,8 +5,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.8-reusechars-20260707";
-import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.8-reusechars-20260707";
+} from "./dom.js?v=v2.9-sitsets100-20260710";
+import { CHARACTER_FAVORITES_COLLAPSED_KEY, storeBoolean } from "./state.js?v=v2.9-sitsets100-20260710";
 
 const EMPTY_SLOT_LABELS = {
   character1: "未選択",

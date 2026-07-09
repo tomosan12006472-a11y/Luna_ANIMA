@@ -1,4 +1,4 @@
-import { $, $$ } from "./dom.js?v=v2.8-reusechars-20260707";
+import { $, $$ } from "./dom.js?v=v2.9-sitsets100-20260710";
 
 export function createAssistHubFeature() {
   const activeTabs = new Map();

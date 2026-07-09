@@ -1,6 +1,6 @@
-import { createHistoryRequestFeature } from "./history-request.js?v=v2.8-reusechars-20260707";
-import { createHistoryReuseDataFeature } from "./history-reuse-data.js?v=v2.8-reusechars-20260707";
-import { createHistoryTextFeature } from "./history-text.js?v=v2.8-reusechars-20260707";
+import { createHistoryRequestFeature } from "./history-request.js?v=v2.9-sitsets100-20260710";
+import { createHistoryReuseDataFeature } from "./history-reuse-data.js?v=v2.9-sitsets100-20260710";
+import { createHistoryTextFeature } from "./history-text.js?v=v2.9-sitsets100-20260710";
 
 export function createHistoryReuseFeature({
   state,
