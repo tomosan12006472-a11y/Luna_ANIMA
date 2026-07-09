@@ -23,6 +23,7 @@ from .auth import SESSIONS, require_auth
 from .config import ROOT_DIR, validate_startup_security
 from .generation_helpers import reset_comfy_cache_for_character_prompt
 from .generation_prepare import history_page_with_flags, refresh_pending_history_items
+from .history_flags_store import history_flags_revision
 from .history_store import history_collection_revision, lite_history_item
 from .prompt_converter import generate_situation_lines
 from .responses import CachedStaticFiles, cached_file_response, resolve_public_save_finish, resolve_public_save_watermark
@@ -181,6 +182,7 @@ def history(*args: Any, **kwargs: Any) -> dict[str, Any]:
     history_api.refresh_pending_history_items = refresh_pending_history_items
     history_api.history_page_with_flags = history_page_with_flags
     history_api.history_collection_revision = history_collection_revision
+    history_api.history_flags_revision = history_flags_revision
     history_api.lite_history_item = lite_history_item
     return history_api.history(*args, **kwargs)
 

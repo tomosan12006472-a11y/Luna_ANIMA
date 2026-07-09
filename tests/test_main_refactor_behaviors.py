@@ -269,6 +269,7 @@ class MainRefactorBehaviorTests(unittest.TestCase):
                 mock.patch.object(main, "load_settings", return_value={"api_addr": "127.0.0.1:8188"}),
                 mock.patch.object(main, "refresh_pending_history_items", return_value=False),
                 mock.patch.object(main, "history_collection_revision", return_value="history-sig"),
+                mock.patch.object(main, "history_flags_revision", return_value="flags-sig"),
                 mock.patch.object(
                     main,
                     "history_page_with_flags",
@@ -290,6 +291,36 @@ class MainRefactorBehaviorTests(unittest.TestCase):
         self.assertTrue(second["unchanged"])
         self.assertEqual(second["revision"], first["revision"])
         self.assertNotIn("items", second)
+
+    def test_history_known_revision_changes_when_flags_revision_changes(self) -> None:
+        main.SESSIONS.add("test-session")
+        try:
+            with (
+                mock.patch.object(main, "load_settings", return_value={"api_addr": "127.0.0.1:8188"}),
+                mock.patch.object(main, "refresh_pending_history_items", return_value=False),
+                mock.patch.object(main, "history_collection_revision", return_value="history-sig"),
+                mock.patch.object(main, "history_flags_revision", side_effect=["flags-before", "flags-after"]),
+                mock.patch.object(
+                    main,
+                    "history_page_with_flags",
+                    return_value=([{"id": "hist-1", "created_at": "2026-06-11T10:00:00"}], [], {"total": 1}, 1),
+                ),
+            ):
+                first = main.history(Response(), limit=20, offset=0, view="list", anima_claude_session="test-session")
+                second = main.history(
+                    Response(),
+                    limit=20,
+                    offset=0,
+                    view="list",
+                    known_revision=str(first["revision"]),
+                    anima_claude_session="test-session",
+                )
+        finally:
+            main.SESSIONS.discard("test-session")
+        self.assertFalse(first["unchanged"])
+        self.assertFalse(second["unchanged"])
+        self.assertNotEqual(second["revision"], first["revision"])
+        self.assertIn("items", second)
 
 
 if __name__ == "__main__":

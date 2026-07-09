@@ -26,7 +26,7 @@ from ..generation_prepare import (
     save_completed_generation_history,
     save_mobile_payload_data,
 )
-from ..history_flags_store import attach_flags_to_item, update_history_flags
+from ..history_flags_store import attach_flags_to_item, history_flags_revision, update_history_flags
 from ..history_store import (
     copy_public_image,
     create_pending_history_item,
@@ -115,6 +115,7 @@ def history(
     revision = ":".join(
         [
             history_collection_revision(),
+            history_flags_revision(),
             str(view or ""),
             str(filter_name or "all"),
             str(response_limit),

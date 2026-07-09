@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime
 from threading import RLock
 from typing import Any
@@ -55,6 +56,17 @@ def _flags_store() -> JsonStore:
 
 def _load_history_flags_unlocked() -> dict[str, Any]:
     return _flags_store().read(strict=True)
+
+
+def history_flags_revision() -> str:
+    with _FLAGS_LOCK:
+        try:
+            payload = FLAGS_PATH.read_bytes()
+        except FileNotFoundError:
+            return "missing"
+        except OSError as exc:
+            return f"error:{type(exc).__name__}"
+        return hashlib.sha256(payload).hexdigest()
 
 
 def save_history_flags(data: dict[str, Any]) -> None:

@@ -58,6 +58,33 @@ function requireAnyIncludes(files, needle, label = needle) {
   }
 }
 
+function extractElementInner(file, tag, id) {
+  const content = readRelative(file);
+  const pattern = new RegExp(`<${tag}\\b[^>]*\\bid="${escapeRegExp(id)}"[^>]*>([\\s\\S]*?)<\\/${tag}>`);
+  const match = content.match(pattern);
+  if (!match) {
+    fail(file, `missing ${tag}#${id}`);
+    return "";
+  }
+  return match[1];
+}
+
+function extractDataValuesFromElement(file, tag, id, attr) {
+  const inner = extractElementInner(file, tag, id);
+  return Array.from(inner.matchAll(new RegExp(`${escapeRegExp(attr)}="([^"]+)"`, "g")), (match) => match[1]);
+}
+
+function extractSelectOptionValues(file, selectId) {
+  const inner = extractElementInner(file, "select", selectId);
+  return Array.from(inner.matchAll(/<option\b[^>]*\bvalue="([^"]*)"/g), (match) => match[1]);
+}
+
+function requireList(file, label, actual, expected) {
+  if (actual.join("|") !== expected.join("|")) {
+    fail(file, `${label} expected ${expected.join(", ")} but found ${actual.join(", ") || "(none)"}`);
+  }
+}
+
 const staticJsFiles = collectFiles(path.join(root, "app", "static", "js"), (file) => file.endsWith(".js"))
   .map(relative)
   .sort((left, right) => left.localeCompare(right));
@@ -251,6 +278,20 @@ const apiPathContracts = [
 for (const [file, apiPath] of apiPathContracts) {
   requireIncludes(file, apiPath, `API path ${apiPath}`);
 }
+
+const generationRatingValues = ["safe", "sensitive", "nsfw", "explicit"];
+requireList(
+  "app/static/index.html",
+  "generation rating values",
+  extractDataValuesFromElement("app/static/index.html", "div", "ratingSeg", "data-rating"),
+  generationRatingValues,
+);
+requireList(
+  "app/static/index.html",
+  "history search rating options",
+  extractSelectOptionValues("app/static/index.html", "contactSearchRating"),
+  ["", ...generationRatingValues],
+);
 
 const requestBuilderFiles = [
   "app/static/js/generation-form.js",

@@ -10,10 +10,11 @@ ComfyUI向けスマホ画像生成パネル(暗室UI)。port 51031 / PIN env `AN
 - 生成payloadに触れる変更(app/workflow/, app/payload_builder.py, app/*_adapter.py 等): さらに `-PayloadBase <変更前のref>` でpayload回帰を実行
 - **Claude Codeからの委譲タスクで「実装のみ」と指定された場合: `-Quick` のみ実行可**(unittestはsandboxで停滞した実績あり。フル検証はClaude側が行う)
 
-## 所有権の境界
+## UI編集の境界
 
-- `app/static/index.html` / `styles.css` / `ui.js` = **Claude所有。タスク文で明示許可がない限り変更禁止**(デザイン契約)
-- 実装領域: `app/static/js/*`(配線モジュール群)、`app/static/app.js`、`app/*.py`
+- `app/static/index.html` / `styles.css` / `ui.js` は固定の所有禁止ファイルではない。タスクに必要なら編集してよい。
+- ただし既存の `id` / `data-action` / `data-*` 契約は、意図した仕様変更でない限り維持する。UI配線を触ったら `scripts/check_frontend_contracts.mjs` と `scripts/verify.ps1` で確認する。
+- 実装領域の中心は `app/static/js/*`(配線モジュール群)、`app/static/app.js`、`app/*.py`。大きめの見た目変更は目的・検証観点を先に明文化する。
 
 ## このrepo固有の罠(実バグの教訓)
 
