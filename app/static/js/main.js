@@ -369,6 +369,9 @@ import { createTuningControlsFeature } from "./tuning-controls.js?v=v2.8-reusech
           body: JSON.stringify(request),
         });
         generationActions.assertGenerateQueued(data);
+        if (request.reset_comfy_cache) {
+          generationActions.finishComfyCacheResetStatus(data, request);
+        }
         text("#batchStatus", `${index + 1}/${lines.length} 投入済み`);
       } catch (error) {
         const message = `${index + 1}行目で停止: ${errorMessage(error)}`;

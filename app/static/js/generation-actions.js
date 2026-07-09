@@ -161,6 +161,7 @@ export function createGenerationActionsFeature({
     generate,
     generateFrameVariations,
     assertGenerateQueued,
+    finishComfyCacheResetStatus,
     finishGenerateQueued,
     actions: {
       preview: () => previewPayload(),
