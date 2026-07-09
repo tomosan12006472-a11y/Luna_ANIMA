@@ -1,9 +1,9 @@
-import { createDynamicPromptFeature } from "./dynamic-prompt.js?v=v2.9-sitsets100-20260710";
-import { createPositivePromptsFeature } from "./positive-prompts.js?v=v2.9-sitsets100-20260710";
-import { createPromptConverterFeature } from "./prompt-converter.js?v=v2.9-sitsets100-20260710";
-import { createPromptDictionaryFeature } from "./prompt-dictionary.js?v=v2.9-sitsets100-20260710";
-import { createPositivePromptHelpers } from "./prompt-library-utils.js?v=v2.9-sitsets100-20260710";
-import { createRecipesFeature } from "./recipes.js?v=v2.9-sitsets100-20260710";
+import { createDynamicPromptFeature } from "./dynamic-prompt.js?v=v2.10-batchmodule-20260710";
+import { createPositivePromptsFeature } from "./positive-prompts.js?v=v2.10-batchmodule-20260710";
+import { createPromptConverterFeature } from "./prompt-converter.js?v=v2.10-batchmodule-20260710";
+import { createPromptDictionaryFeature } from "./prompt-dictionary.js?v=v2.10-batchmodule-20260710";
+import { createPositivePromptHelpers } from "./prompt-library-utils.js?v=v2.10-batchmodule-20260710";
+import { createRecipesFeature } from "./recipes.js?v=v2.10-batchmodule-20260710";
 
 export function createPromptLibraryFeature({
   api,

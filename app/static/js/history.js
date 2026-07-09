@@ -7,7 +7,7 @@ import {
   formatDate,
   modelFileName,
   text,
-} from "./dom.js?v=v2.9-sitsets100-20260710";
+} from "./dom.js?v=v2.10-batchmodule-20260710";
 import {
   backgroundReferenceSummary,
   comfyCacheResetSummary,
@@ -21,7 +21,7 @@ import {
   officialLorasSummary,
   promptRandomSummary,
   referenceModulesSummary,
-} from "./history-summaries.js?v=v2.9-sitsets100-20260710";
+} from "./history-summaries.js?v=v2.10-batchmodule-20260710";
 
 const CONTACT_LIMIT = 24;
 const ACTIVE_STATUSES = new Set(["queued", "running"]);

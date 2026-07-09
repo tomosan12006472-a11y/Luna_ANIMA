@@ -99,6 +99,7 @@ const factoryContracts = [
   ["app/static/js/app-shell.js", ["createAppShell"]],
   ["app/static/js/actions.js", ["registerActions", { name: "dispatchAction", async: true }]],
   ["app/static/js/api.js", ["createApiClient"]],
+  ["app/static/js/batch-exposure.js", ["createBatchExposureFeature"]],
   ["app/static/js/characters.js", ["createCharacterFeature"]],
   ["app/static/js/detailers.js", ["createDetailerFeature"]],
   ["app/static/js/dynamic-prompt.js", ["createDynamicPromptFeature"]],
@@ -269,7 +270,8 @@ const apiPathContracts = [
   ["app/static/js/prompt-dictionary.js", "/api/prompt-dictionary/search"],
   ["app/static/js/prompt-converter.js", "/api/prompt-converter/status"],
   ["app/static/js/prompt-converter.js", "/api/prompt-converter/convert"],
-  ["app/static/js/main.js", "/api/prompts/situations"],
+  ["app/static/js/batch-exposure.js", "/api/prompts/situations"],
+  ["app/static/js/batch-exposure.js", "/api/generate"],
   ["app/static/js/situation-sets.js", "/api/situation-sets"],
   ["app/static/js/prompt-random.js", "/api/prompt-random-collect/status"],
   ["app/static/js/positive-prompts.js", "/api/prompts/positive-favorites"],
@@ -291,6 +293,23 @@ requireIncludes(
   "data.item?.line_count",
   "saved situation count from backend response",
 );
+
+const situationLineModule = await import(
+  `data:text/javascript;base64,${Buffer.from(readRelative("app/static/js/situation-lines.js"), "utf8").toString("base64")}`,
+);
+const parsedSituationLines = situationLineModule.situationLinesFromText("# memo\n beach, sunset \n\ncity, rain");
+if (parsedSituationLines.join("|") !== "beach, sunset|city, rain") {
+  fail("app/static/js/situation-lines.js", "situation line parsing behavior changed");
+}
+if (situationLineModule.applyBatchPrompt("portrait", "city, rain", "append") !== "portrait, city, rain") {
+  fail("app/static/js/situation-lines.js", "batch append behavior changed");
+}
+if (situationLineModule.applyBatchPrompt("portrait", "city, rain", "replace") !== "city, rain") {
+  fail("app/static/js/situation-lines.js", "batch replace behavior changed");
+}
+if (situationLineModule.batchDownloadName(new Date(2026, 0, 2, 3, 4)) !== "situations_20260102_0304.txt") {
+  fail("app/static/js/situation-lines.js", "batch download naming behavior changed");
+}
 
 const generationRatingValues = ["safe", "sensitive", "nsfw", "explicit"];
 requireList(

@@ -4,7 +4,8 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.9-sitsets100-20260710";
+} from "./dom.js?v=v2.10-batchmodule-20260710";
+import { situationLinesFromText } from "./situation-lines.js?v=v2.10-batchmodule-20260710";
 
 export function createSituationSetsFeature({
   api,
@@ -12,13 +13,6 @@ export function createSituationSetsFeature({
   UI = window.UI,
   errorMessage = (error) => error?.message || String(error),
 } = {}) {
-  function situationLinesFromText(rawText) {
-    return String(rawText || "")
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter((line) => line && !line.startsWith("#"));
-  }
-
   function situationSetAutoName(lines) {
     const firstLine = String(lines?.[0] || "").trim();
     const tags = firstLine.split(",").map((tag) => tag.trim()).filter(Boolean);

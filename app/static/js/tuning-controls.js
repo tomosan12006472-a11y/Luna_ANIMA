@@ -1,4 +1,4 @@
-import { clone, setChecked, text } from "./dom.js?v=v2.9-sitsets100-20260710";
+import { clone, setChecked, text } from "./dom.js?v=v2.10-batchmodule-20260710";
 
 const SNAPSHOT_KEYS = [
   "official_loras",

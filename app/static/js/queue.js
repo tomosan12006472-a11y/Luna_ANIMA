@@ -1,4 +1,4 @@
-import { $, text } from "./dom.js?v=v2.9-sitsets100-20260710";
+import { $, text } from "./dom.js?v=v2.10-batchmodule-20260710";
 
 function fallbackErrorMessage(error) {
   return error?.data?.message || error?.data?.detail || error?.message || String(error);

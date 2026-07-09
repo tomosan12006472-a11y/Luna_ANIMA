@@ -6,7 +6,7 @@ import {
   setValue,
   text,
   value,
-} from "./dom.js?v=v2.9-sitsets100-20260710";
+} from "./dom.js?v=v2.10-batchmodule-20260710";
 
 export function createSettingsFeature({
   api,
