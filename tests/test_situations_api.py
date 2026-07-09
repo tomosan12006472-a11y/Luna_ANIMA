@@ -62,16 +62,26 @@ class SituationsApiTests(unittest.TestCase):
         self.assertIn("must not exceed 100", response.json()["message"])
         self.assertEqual(situation_sets_store.list_situation_sets()["items"], [])
 
-    def test_text_body_accepts_100_max_length_crlf_lines(self) -> None:
+    def test_text_body_accepts_100_max_length_crlf_lines_and_comments(self) -> None:
         self.login()
-        text = "\r\n".join(["x" * 400 for _ in range(100)])
+        text = "\r\n".join(["# heading", *["x" * 400 for _ in range(100)], "# footer"])
 
         response = self.client.post("/api/situation-sets", json={"name": "Maximum", "text": text})
 
-        self.assertEqual(len(text), 40198)
+        self.assertGreater(len(text), 40200)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json()["item"]["line_count"], 100)
         self.assertTrue(all(len(line) == 400 for line in response.json()["item"]["lines"]))
+
+    def test_text_body_rejects_101_effective_lines_with_store_error_contract(self) -> None:
+        self.login()
+        text = "\n".join(["# heading", *[f"scene {index}" for index in range(101)]])
+
+        response = self.client.post("/api/situation-sets", json={"name": "Too many", "text": text})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["stage"], "situation_set_add")
+        self.assertIn("must not exceed 100", response.json()["message"])
 
     def test_prompt_situations_route_preserves_success_and_failure_status(self) -> None:
         self.login()
